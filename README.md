@@ -157,3 +157,9 @@ This section supplements the maintainer-authored README above. The original text
 - Discovering research on graphene batteries
 - Aggregating the same paper from OpenAlex and Crossref
 - Comparing publication metadata and author records
+
+---
+
+## Repository navigation
+
+[Alphabetical file index](FILE_INDEX.md)
