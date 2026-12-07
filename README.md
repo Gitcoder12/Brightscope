@@ -1,5 +1,29 @@
 # BrightScope
 
+<!-- BOOK-NAV-START -->
+## Contents
+
+| Chapter | Type |
+|---|---|
+| 01 · [Overview](#overview) | Chapter |
+| 02 · [Core Features](#core-features) | Chapter |
+| 03 · [Example](#example) | Chapter |
+| 04 · [Quick Start](#quick-start) | Chapter |
+| 05 · [Roadmap](#roadmap) | Chapter |
+| 06 · [V2 — Research Intelligence](#v2-research-intelligence) | Section |
+| 07 · [V3 — Research Analytics](#v3-research-analytics) | Section |
+| 08 · [V4 — Patent Intelligence](#v4-patent-intelligence) | Section |
+| 09 · [V5 — Innovation Engine](#v5-innovation-engine) | Section |
+| 10 · [Technology Stack](#technology-stack) | Chapter |
+| 11 · [Status](#status) | Chapter |
+| 12 · [Goal](#goal) | Chapter |
+| 13 · [AI-maintained project notes (secondary — 2026-11-13)](#ai-maintained-project-notes-secondary-2026-11-13) | Chapter |
+| 14 · [Engineering Audit & Handover — 2026-11-17](#engineering-audit-handover-2026-11-17) | Chapter |
+<!-- BOOK-NAV-END -->
+
+---
+
+
 BrightScope is an open research discovery platform that helps users search across academic literature from multiple sources through a single interface.
 
 **Live Demo:** https://gitcoder12.github.io/Brightscope/
@@ -158,8 +182,3 @@ This section supplements the maintainer-authored README above. The original text
 - Aggregating the same paper from OpenAlex and Crossref
 - Comparing publication metadata and author records
 
----
-
-## Repository navigation
-
-[Alphabetical file index](FILE_INDEX.md)
