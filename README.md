@@ -126,9 +126,11 @@ Make research discovery accessible to students, researchers, founders, inventors
 ## Validation status — 2026-12-16
 
 - BrightScope is a browser-based research discovery demo using OpenAlex and Crossref; roadmap analytics and patent features are not shipped merely because they appear below.
-- The inspected shared fetch helper returns HTTP error responses without checking `response.ok`; callers must handle non-2xx responses explicitly.
-- The timeout currently covers the fetch request, not necessarily response-body parsing.
-- No automated test suite or CI workflow was found in the inspected branch.
+- The shared fetch helper now rejects non-2xx responses with the HTTP status attached to the error.
+- A dependency-free Node test suite and CI workflow cover HTTP status handling, request timeout behavior, text escaping and truncation.
+- The timeout still covers the fetch request rather than all later caller-side response-body processing.
+- `escapeHtml` is for text-node content only; do not use it to interpolate HTML attributes. Prefer DOM text APIs.
+- Browser end-to-end behavior and the external OpenAlex/Crossref services are not fully integration-tested.
 - Treat returned metadata as source-attributed discovery results, not a complete or authoritative literature index.
 
 ## Examples Used
