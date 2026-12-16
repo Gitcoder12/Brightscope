@@ -50,7 +50,8 @@ test("fetchWithTimeout aborts requests that exceed the deadline", async () => {
 
 test("escapeHtml escapes text-node and quoted-attribute metacharacters", () => {
   assert.equal(escapeHtml("<tag>&"), "&lt;tag&gt;&amp;");
-  assert.equal(escapeHtml('" onmouseover="alert(1)\'"), "&quot; onmouseover=&quot;alert(1)&#39;");
+  const malicious = `" onmouseover="alert(1)'`;
+  assert.equal(escapeHtml(malicious), "&quot; onmouseover=&quot;alert(1)&#39;");
 });
 
 test("escapeHtml safely converts non-string values", () => {
