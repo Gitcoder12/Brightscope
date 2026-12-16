@@ -374,10 +374,37 @@ function safeHttpUrl(value) {
   }
 }
 
-function stripHtml(s) {
-  const tmp = document.createElement('div');
-  tmp.innerHTML = s;
-  return tmp.textContent || tmp.innerText || '';
+function stripHtml(value) {
+  const namedEntities = {
+    amp: '&',
+    lt: '<',
+    gt: '>',
+    quot: '"',
+    apos: "'",
+    nbsp: ' '
+  };
+
+  return String(value ?? '')
+    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
+    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(#x[0-9a-f]+|#\\d+|[a-z]+);/gi, (match, entity) => {
+      const key = entity.toLowerCase();
+      if (key in namedEntities) return namedEntities[key];
+
+      const numeric = key.startsWith('#x')
+        ? Number.parseInt(key.slice(2), 16)
+        : key.startsWith('#')
+          ? Number.parseInt(key.slice(1), 10)
+          : Number.NaN;
+      if (!Number.isInteger(numeric) || numeric <= 0 || numeric > 0x10FFFF ||
+          (numeric >= 0xD800 && numeric <= 0xDFFF)) {
+        return match;
+      }
+      return String.fromCodePoint(numeric);
+    })
+    .replace(/\\s+/g, ' ')
+    .trim();
 }
 function setHeroStatus(text, isWorking) {
   const el = document.getElementById('heroStatus');
