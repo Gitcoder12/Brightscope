@@ -7,7 +7,7 @@ const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
 
 if (scripts.length !== 1) {
-  throw new Error(\`Expected one inline application script, found \${scripts.length}\`);
+  throw new Error("Expected one inline application script, found " + scripts.length);
 }
 
 const directory = await mkdtemp(join(tmpdir(), "brightscope-inline-"));
