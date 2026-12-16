@@ -46,3 +46,30 @@ test("API-derived author, topic, and source values do not form inline handlers",
   assert.doesNotMatch(html, /onclick="searchFor\(\$\{JSON\.stringify/);
   assert.doesNotMatch(html, /onclick="toggleSourceFilter\('/);
 });
+
+
+function loadStripHtml(source) {
+  const match = source.match(/function stripHtml\(value\) \{[\s\S]*?\n\}/);
+  assert.ok(match, "index.html must define the stripHtml helper");
+  return new Function(`${match[0]}; return stripHtml;`)();
+}
+
+test("abstract HTML is stripped without creating DOM nodes or loading remote resources", () => {
+  const stripHtml = loadStripHtml(html);
+  const result = stripHtml(
+    '<p>Safe &amp; useful</p><img src="https://tracker.example/pixel">' +
+    '<script>globalThis.compromised = true</script>'
+  );
+
+  assert.equal(result, "Safe & useful");
+  assert.doesNotMatch(result, /<script|<img|tracker\.example/);
+  assert.doesNotMatch(html, /tmp\.innerHTML\s*=\s*s/);
+});
+
+test("stripHtml handles numeric and named entities safely", () => {
+  const stripHtml = loadStripHtml(html);
+  assert.equal(
+    stripHtml('<p>Rock &amp; Roll&nbsp;&#x1F3B8;</p>'),
+    "Rock & Roll 🎸",
+  );
+});
