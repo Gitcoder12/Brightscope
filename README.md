@@ -123,35 +123,13 @@ Make research discovery accessible to students, researchers, founders, inventors
 
 ---
 
-## AI-maintained project notes (secondary — 2026-11-13)
+## Validation status — 2026-12-16
 
-This section supplements the maintainer-authored README above. The original text has been restored verbatim from Git-history baseline `146aeef987c2275811e5213fca50edb428bbbe56`; this addendum does not replace or certify the original claims.
-
-- The source tree, runtime data and tests are the implementation source of truth. Do not treat roadmap items, draft PRs or AI-generated descriptions as shipped features.
-- Preserve existing maintainer-provided data. Never replace real data with synthetic or placeholder records. Any test fixture must be clearly labelled and isolated from runtime data.
-- Mark unverified sources, IDs, records, metrics and external claims as unknown/unverified rather than guessing.
-- Verify installation, execution, tests and public claims against the exact current commit before presenting this project to recruiters, researchers or professors.
-- See [MODEL_AUDIT_ROUTER.md](MODEL_AUDIT_ROUTER.md) for the independent multi-model review and merge gate.
-
----
-
-## Engineering Audit & Handover — 2026-11-17
-
-**Review scope:** default branch `main`; static inspection of `api/core.js`. Runtime tests were not executed.
-
-### Confirmed findings
-- `fetchWithTimeout()` returns the raw Fetch `Response` without checking `response.ok`. Callers must explicitly handle HTTP error statuses; otherwise error responses may be treated as successful payloads.
-- `escapeHtml()` escapes ampersands and angle brackets, but not quotation marks. This is suitable only for text-node escaping; it must not be assumed safe for interpolated HTML attributes.
-- The timeout helper clears its timer after the fetch resolves, but body parsing occurs later in callers and is not covered by this timeout.
-
-### Next actions
-1. Standardize HTTP status handling and error reporting in every API wrapper.
-2. Use context-appropriate escaping or DOM text APIs; do not reuse this helper for HTML attributes.
-3. Decide whether the timeout should cover response-body consumption, then add tests for non-2xx responses, timeouts, malformed JSON, and escaping contexts.
-
-**Verification status:** shared utility inspection only; API integrations, browser behavior, and tests remain unverified.
-
----
+- BrightScope is a browser-based research discovery demo using OpenAlex and Crossref; roadmap analytics and patent features are not shipped merely because they appear below.
+- The inspected shared fetch helper returns HTTP error responses without checking `response.ok`; callers must handle non-2xx responses explicitly.
+- The timeout currently covers the fetch request, not necessarily response-body parsing.
+- No automated test suite or CI workflow was found in the inspected branch.
+- Treat returned metadata as source-attributed discovery results, not a complete or authoritative literature index.
 
 ## Examples Used
 - Discovering research on graphene batteries
