@@ -17,12 +17,18 @@ export async function fetchWithTimeout(url, timeout = 10000) {
   }
 }
 
-export function escapeHtml(str) {
-  if (!str) return '';
-  return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m]));
+export function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character]);
 }
 
-export function truncate(str, len = 400) {
-  if (!str) return '';
-  return str.slice(0, len);
+export function truncate(value, length = 400) {
+  const text = String(value ?? '');
+  const limit = Number.isFinite(length) ? Math.max(0, Math.floor(length)) : 400;
+  return text.slice(0, limit);
 }
