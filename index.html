@@ -385,10 +385,10 @@ function stripHtml(value) {
   };
 
   return String(value ?? '')
-    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]*>/g, ' ')
-    .replace(/&(#x[0-9a-f]+|#\\d+|[a-z]+);/gi, (match, entity) => {
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, entity) => {
       const key = entity.toLowerCase();
       if (key in namedEntities) return namedEntities[key];
 
@@ -403,7 +403,7 @@ function stripHtml(value) {
       }
       return String.fromCodePoint(numeric);
     })
-    .replace(/\\s+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 function setHeroStatus(text, isWorking) {
