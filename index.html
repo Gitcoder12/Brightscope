@@ -361,6 +361,19 @@ function escapeHtml(s) {
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
+
+function safeHttpUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return '';
+  try {
+    const url = new URL(value.trim());
+    if (!['http:', 'https:'].includes(url.protocol) || !url.hostname) return '';
+    if (url.username || url.password) return '';
+    return url.href;
+  } catch {
+    return '';
+  }
+}
+
 function stripHtml(s) {
   const tmp = document.createElement('div');
   tmp.innerHTML = s;
@@ -875,11 +888,15 @@ function renderStats() {
   const authorCount = {};
   papers.forEach(p => (p.authors || []).forEach(a => { if (a) authorCount[a] = (authorCount[a] || 0) + 1; }));
   const topAuthors = Object.entries(authorCount).sort((a,b) => b[1]-a[1]).slice(0, 5);
-  document.getElementById('authorsList').innerHTML = topAuthors.length
+  const authorsList = document.getElementById('authorsList');
+  authorsList.innerHTML = topAuthors.length
     ? topAuthors.map(([name, count], i) =>
-        `<div class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s" onclick="searchFor(${JSON.stringify(name)})">
+        `<div class="stat-item clickable" data-search="${escapeHtml(name)}" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s">
           <span class="name">${escapeHtml(name)}</span><span class="count">${count}</span></div>`).join('')
     : '<div class="stat-empty">No authors found</div>';
+  authorsList.querySelectorAll('[data-search]').forEach(item => {
+    item.addEventListener('click', () => searchFor(item.dataset.search));
+  });
 
   // Top topics
   const stop = new Set(['the','a','an','of','in','on','and','or','for','to','with','from','by','at','as','is','are','was','were','this','that','these','those','it','its','be','been','being','has','have','had','do','does','did','but','not','no','can','could','will','would','should','may','might','must','study','research','paper','analysis','article','using','based','via','toward','towards','novel','new','review','results','method','methods']);
@@ -891,27 +908,36 @@ function renderStats() {
     });
   });
   const topTopics = Object.entries(wordCount).sort((a,b) => b[1]-a[1]).slice(0, 6);
-  document.getElementById('topicsList').innerHTML = topTopics.length
-    ? topTopics.map(([w, count], i) =>
-        `<div class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s" onclick="searchFor(${JSON.stringify(w)})">
-          <span class="name">${escapeHtml(w)}</span><span class="count">${count}</span></div>`).join('')
+  const topicsList = document.getElementById('topicsList');
+  topicsList.innerHTML = topTopics.length
+    ? topTopics.map(([word, count], i) =>
+        `<div class="stat-item clickable" data-search="${escapeHtml(word)}" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s">
+          <span class="name">${escapeHtml(word)}</span><span class="count">${count}</span></div>`).join('')
     : '<div class="stat-empty">No topics extracted</div>';
+  topicsList.querySelectorAll('[data-search]').forEach(item => {
+    item.addEventListener('click', () => searchFor(item.dataset.search));
+  });
 
   // Top papers
   const topPapers = papers.slice(0, 5);
   document.getElementById('papersList').innerHTML = topPapers.length
-    ? topPapers.map((p, i) =>
-        `<div class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s" ${p.url ? `onclick="window.open('${escapeHtml(p.url)}','_blank')"` : ''}>
-          <span class="name" title="${escapeHtml(p.title)}">${escapeHtml(p.title.slice(0, 60))}${p.title.length > 60 ? '…' : ''}</span>
-          <span class="count">${escapeHtml(p.source)}</span></div>`).join('')
+    ? topPapers.map((paper, i) => {
+        const url = safeHttpUrl(paper.url);
+        const tag = url ? 'a' : 'div';
+        const linkAttrs = url ? `href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"` : '';
+        return `<${tag} class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s" ${linkAttrs}>
+          <span class="name" title="${escapeHtml(paper.title)}">${escapeHtml(paper.title.slice(0, 60))}${paper.title.length > 60 ? '…' : ''}</span>
+          <span class="count">${escapeHtml(paper.source)}</span></${tag}>`;
+      }).join('')
     : '<div class="stat-empty">No papers found</div>';
 
   // Patents
-  document.getElementById('patentsList').innerHTML = patents.length
-    ? patents.map((p, i) =>
-        `<div class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s" onclick="window.open('${escapeHtml(p.url)}','_blank')">
-          <span class="name">${escapeHtml(p.source)}</span><span class="count">Open</span></div>`).join('')
-    : '<div class="stat-empty">No patent links</div>';
+  document.getElementById('patentsList').innerHTML = patents.map((patent, i) => {
+      const url = safeHttpUrl(patent.url);
+      if (!url) return '';
+      return `<a class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+        <span class="name">${escapeHtml(patent.source)}</span><span class="count">Open</span></a>`;
+    }).filter(Boolean).join('') || '<div class="stat-empty">No safe patent links available</div>';
 }
 
 // ─── RESULTS ───
@@ -922,10 +948,13 @@ function renderResults() {
   const sourceCounts = {};
   allResults.forEach(r => { sourceCounts[r.source] = (sourceCounts[r.source] || 0) + 1; });
   const chips = Object.entries(sourceCounts).sort((a,b) => b[1]-a[1]).map(([src, cnt]) =>
-    `<span class="source-chip ${selectedSource === src ? 'active' : ''}" onclick="toggleSourceFilter('${escapeHtml(src)}')">${escapeHtml(src)}: ${cnt}</span>`).join('');
+    `<span class="source-chip ${selectedSource === src ? 'active' : ''}" data-source="${escapeHtml(src)}">${escapeHtml(src)}: ${cnt}</span>`).join('');
 
   document.getElementById('resultsMeta').innerHTML =
     `<span id="resultsCount">${items.length} result${items.length === 1 ? '' : 's'}${selectedYear ? ` · ${selectedYear}` : ''}</span>${chips}`;
+  document.querySelectorAll('#resultsMeta [data-source]').forEach(chip => {
+    chip.addEventListener('click', () => toggleSourceFilter(chip.dataset.source));
+  });
 
   if (!items.length) {
     list.innerHTML = `<div class="empty-state"><div class="empty-icon">◯</div><p>${allResults.length ? 'No results match the current filter.' : 'No results found.'}</p></div>`;
@@ -941,10 +970,13 @@ function renderResults() {
     if (r.authors && r.authors.length) metaParts.push(escapeHtml(r.authors.slice(0, 2).join(', ')) + (r.authors.length > 2 ? ' et al.' : ''));
     if (r.citedBy) metaParts.push(`${r.citedBy} cited`);
 
+    const safeUrl = safeHttpUrl(r.url);
+    const safePdf = safeHttpUrl(r.pdf);
+    const safeScholarUrl = safeHttpUrl(r.scholarUrl);
     const actions = [];
-    if (r.url) actions.push(`<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">Open</a>`);
-    if (r.pdf) actions.push(`<a href="${escapeHtml(r.pdf)}" target="_blank" rel="noopener">PDF</a>`);
-    if (r.scholarUrl) actions.push(`<a href="${escapeHtml(r.scholarUrl)}" target="_blank" rel="noopener">Scholar</a>`);
+    if (safeUrl) actions.push(`<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Open</a>`);
+    if (safePdf) actions.push(`<a href="${escapeHtml(safePdf)}" target="_blank" rel="noopener noreferrer">PDF</a>`);
+    if (safeScholarUrl) actions.push(`<a href="${escapeHtml(safeScholarUrl)}" target="_blank" rel="noopener noreferrer">Scholar</a>`);
     if (r.doi || r.arxivId) actions.push(`<button onclick="copyCitation(${i})">Copy Citation</button>`);
 
     const abstract = r.abstract
@@ -957,7 +989,7 @@ function renderResults() {
       <div class="result-card" style="animation-delay:${Math.min(i * 0.01, 0.3)}s">
         <div class="result-top">
           <div class="result-title">
-            ${r.url ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>` : escapeHtml(r.title)}
+            ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.title)}</a>` : escapeHtml(r.title)}
           </div>
           <span class="type-badge ${isPatent ? 'patent' : 'paper'}">${isPatent ? 'patent search' : 'paper'}</span>
         </div>
