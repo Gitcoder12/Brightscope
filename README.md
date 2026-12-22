@@ -163,3 +163,18 @@ This section supplements the maintainer-authored README above. The original text
 ## Repository navigation
 
 [Alphabetical file index](FILE_INDEX.md)
+
+## Research magazines & scholarly journals
+
+**Science and technology magazines**
+- [MIT Technology Review](https://www.technologyreview.com/) — research translation and emerging technology.
+- [IEEE Spectrum](https://spectrum.ieee.org/) — applied engineering and computing research.
+- [Quanta Magazine](https://www.quantamagazine.org/) — accessible coverage of mathematics, physics, computer science and life sciences.
+
+**Peer-reviewed journals and research venues**
+- [Nature](https://www.nature.com/) — multidisciplinary research.
+- [Science](https://www.science.org/) — multidisciplinary scientific research.
+- [PLOS ONE](https://journals.plos.org/plosone/) — multidisciplinary open-access research.
+- [Journal of Open Source Software](https://joss.theoj.org/) — peer-reviewed research software.
+
+**Evidence rule:** keep publication metadata, DOI, source provider, version and retrieval date. Do not treat citation counts, ranking or search placement as a measure of research truth or quality.
