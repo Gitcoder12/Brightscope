@@ -1,35 +1,45 @@
-export async function searchPatents(query, limit = 10) {
-  if (!query.trim()) return [];
+import { fetchJsonWithTimeout, safeUrl, truncate } from './core.js';
+
+export async function searchPatents(query, limit = 10, options = {}) {
+  const cleanQuery = typeof query === 'string' ? query.replace(/[^\w\s-]/g, ' ').replace(/\s+/g, ' ').trim() : '';
+  if (!cleanQuery) return [];
+
+  const timeout = options.timeout ?? 10000;
   const payload = {
-    q: `(_text_any:${query.replace(/[^\w\s]/g, ' ')})`,
-    f: ["patent_id", "patent_title", "patent_abstract", "patent_date", "assignee_organization"],
-    o: { per_page: limit, matched_subentities_only: true }
+    q: { _text_any: { patent_title: cleanQuery } },
+    f: ['patent_id', 'patent_title', 'patent_abstract', 'patent_date', 'assignee_organization'],
+    o: { per_page: limit, matched_subentities_only: true },
   };
-  try {
-    const res = await fetch('https://api.patentsview.org/patents/query', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const patents = data.patents || [];
-    return patents.map(p => {
-      const assignee = p.assignees?.[0]?.assignee_organization || 'Unknown Assignee';
-      const patentNumber = p.patent_id || '';
+
+  const data = await fetchJsonWithTimeout('https://api.patentsview.org/patents/query', timeout, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+    signal: options.signal,
+  });
+
+  const patents = Array.isArray(data?.patents) ? data.patents : [];
+  return patents
+    .map(p => {
+      const assignee = p?.assignees?.[0]?.assignee_organization || 'Unknown Assignee';
+      const patentNumber = typeof p?.patent_id === 'string' ? p.patent_id.trim() : '';
+      const rawDate = typeof p?.patent_date === 'string' ? p.patent_date.trim() : '';
+      const parsedYear = parseInt(rawDate.slice(0, 4), 10);
+      const year = Number.isFinite(parsedYear) ? parsedYear : null;
+      const resolvedUrl = patentNumber ? safeUrl(`https://patents.google.com/patent/US${encodeURIComponent(patentNumber.replace(/^US/i, ''))}`) : null;
       return {
-        title: p.patent_title || 'Untitled Patent',
-        abstract: (p.patent_abstract || 'No abstract.').slice(0, 400),
-        url: patentNumber ? `https://patents.google.com/patent/${patentNumber}` : '#',
-        date: p.patent_date ? p.patent_date.slice(0,4) : 'Unknown',
+        title: String(p?.patent_title || 'Untitled Patent').replace(/\s+/g, ' ').trim(),
+        abstract: truncate(p?.patent_abstract || 'No abstract.', 400),
+        url: resolvedUrl || '#',
+        date: rawDate ? rawDate.slice(0, 10) : 'Unknown',
+        year,
         source: `Patent · ${assignee}`,
         type: 'patent',
         citations: 0,
-        authors: assignee
+        authors: assignee,
+        authorList: [assignee],
+        number: patentNumber || null,
       };
-    });
-  } catch (err) {
-    console.error('Patents error', err);
-    return [];
-  }
+    })
+    .filter(r => r.title);
 }

@@ -1,0 +1,15 @@
+{
+  "name": "brightscope",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open scholarly research discovery platform aggregating papers across academic APIs",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-syntax.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

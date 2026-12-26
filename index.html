@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BrightScope — Research Paper Search</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2300e0b8' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2300e0b8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -11,7 +12,7 @@
 :root {
   --bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;--surface:#131313;--surface2:#1a1a1a;
   --border:#2a2a2a;--border2:#3a3a3a;--border3:#525252;
-  --text:#fff;--text2:#b8b8b8;--text3:#808080;--text4:#4d4d4d;
+  --text:#fff;--text2:#b8b8b8;--text3:#808080;--text4:#5c5c5c;
   --teal:#00e0b8;--teal2:#00b894;--teal-dim:rgba(0,224,184,0.12);--teal-border:rgba(0,224,184,0.35);
   --mono:'IBM Plex Mono',ui-monospace,monospace;
   --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
@@ -42,11 +43,11 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 .hero h1{font-family:var(--display);font-size:clamp(2.5rem,7vw,5rem);font-weight:400;line-height:1;letter-spacing:0.02em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem}
 .hero h1 .halo{display:inline-block;position:relative}
 .hero h1 .halo::after{content:'';position:absolute;inset:-14px -22px;border:1px solid var(--teal);border-radius:50%;opacity:0.15;transform:rotate(-3deg)}
-.hero p{font-size:1.05rem;color:var(--text3);max-width:560px;margin:0 auto 1.25rem;line-height:1.7}
+.hero p{font-size:1.05rem;color:var(--text3);max-width:580px;margin:0 auto 1.25rem;line-height:1.7}
 .hero-status{font-family:var(--mono);font-size:0.8rem;color:var(--teal);display:inline-flex;align-items:center;gap:0.5rem;padding:6px 14px;border:1px solid var(--teal-border);border-radius:100px;background:var(--teal-dim)}
 .hero-status::before{content:'◆';font-size:0.7rem;color:var(--teal)}
-.search-section{padding:2.5rem 2rem 3rem;background:var(--bg);border-bottom:1px solid var(--border)}
-.search-wrap{max-width:720px;margin:0 auto}
+.search-section{padding:2.5rem 2rem 2.75rem;background:var(--bg);border-bottom:1px solid var(--border)}
+.search-wrap{max-width:740px;margin:0 auto}
 .search-box{display:flex;align-items:center;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:0.55rem 0.55rem 0.55rem 1.25rem;gap:0.75rem;transition:border-color var(--transition)}
 .search-box:focus-within{border-color:var(--teal)}
 .search-icon{color:var(--text3);font-size:1.05rem;flex-shrink:0}
@@ -61,9 +62,13 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 .search-btn:disabled{opacity:0.6;cursor:not-allowed}
 .btn-spin{width:14px;height:14px;border:2px solid rgba(0,0,0,0.25);border-top-color:var(--bg);border-radius:50%;animation:spin 0.6s linear infinite;display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.suggestions{display:flex;flex-wrap:wrap;gap:0.45rem;justify-content:center;margin-top:1.25rem}
+.search-options{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:0.85rem;flex-wrap:wrap}
+.proxy-toggle{display:inline-flex;align-items:center;gap:0.45rem;font-family:var(--mono);font-size:0.7rem;color:var(--text3);cursor:pointer;user-select:none}
+.proxy-toggle input{accent-color:var(--teal);cursor:pointer}
+.proxy-toggle:hover{color:var(--text2)}
+.suggestions{display:flex;flex-wrap:wrap;gap:0.45rem;justify-content:center;margin-top:1.1rem}
 .sug{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.03em;padding:5px 12px;border-radius:100px;background:transparent;border:1px solid var(--border2);color:var(--text3);cursor:pointer;transition:all var(--transition)}
-.sug:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-dim)}
+.sug:hover,.sug:focus-visible{border-color:var(--teal);color:var(--teal);background:var(--teal-dim);outline:none}
 .sug:active{transform:scale(0.96)}
 .main{max-width:1280px;margin:0 auto;padding:2rem}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
@@ -74,10 +79,10 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 .stat-header{display:flex;align-items:center;gap:0.5rem;font-family:var(--display);font-size:0.9rem;font-weight:400;letter-spacing:0.05em;text-transform:uppercase;color:var(--teal);margin-bottom:1.25rem;opacity:0.85}
 .stat-header .icon{font-size:0.9rem}
 .stat-list{display:flex;flex-direction:column;gap:0.5rem}
-.stat-item{display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;font-size:0.85rem;padding:5px 8px;line-height:1.4;border-radius:4px;transition:background var(--transition)}
+.stat-item{display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;font-size:0.85rem;padding:5px 8px;line-height:1.4;border-radius:4px;transition:background var(--transition);background:transparent;border:none;width:100%;text-align:left;text-decoration:none;font-family:var(--sans)}
 .stat-item.clickable{cursor:pointer}
-.stat-item.clickable:hover{background:var(--surface)}
-.stat-item.clickable:hover .name{color:var(--teal)}
+.stat-item.clickable:hover,.stat-item.clickable:focus-visible{background:var(--surface);outline:none}
+.stat-item.clickable:hover .name,.stat-item.clickable:focus-visible .name{color:var(--teal)}
 .stat-item .name{color:var(--text);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;transition:color var(--transition)}
 .stat-item .count{font-family:var(--mono);font-size:0.68rem;color:var(--text4);flex-shrink:0;padding-top:1px}
 .stat-empty{font-family:var(--mono);font-size:0.75rem;color:var(--text4);padding:0.5rem 0}
@@ -94,7 +99,7 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 .timeline-section.visible{display:block}
 .timeline-header{
   display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem;
+  flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;
 }
 .timeline-title{
   font-family:var(--display);font-size:1rem;font-weight:400;
@@ -103,7 +108,7 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 }
 .timeline-meta{
   font-family:var(--mono);font-size:0.72rem;
-  color:var(--text3);display:flex;gap:1rem;flex-wrap:wrap;
+  color:var(--text3);display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
 }
 .timeline-meta b{color:var(--text);font-weight:500}
 .timeline-clear{
@@ -118,18 +123,21 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 
 .timeline-bars{
   display:flex;align-items:flex-end;
-  gap:4px;height:140px;
+  gap:4px;height:164px;
+  padding-top:24px;
   padding-bottom:0.5rem;
   border-bottom:1px solid var(--border);
   overflow-x:auto;
 }
 .year-bar{
-  flex:1;min-width:20px;
+  flex:1;min-width:24px;
   display:flex;flex-direction:column;
   align-items:center;justify-content:flex-end;
   height:100%;position:relative;cursor:pointer;
   transition:opacity var(--transition);
+  background:transparent;border:none;padding:0;color:inherit;
 }
+.year-bar:focus-visible{outline:1px solid var(--teal);border-radius:3px}
 .year-bar.dimmed{opacity:0.25}
 .year-bar:hover .year-fill{background:var(--teal2)}
 .year-bar.selected .year-fill{background:var(--teal)}
@@ -141,13 +149,14 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
   min-height:2px;
 }
 .year-count{
-  position:absolute;top:-22px;
+  position:absolute;top:-20px;
   font-family:var(--mono);font-size:0.62rem;
-  color:var(--text3);
+  color:var(--text2);
   opacity:0;
   transition:opacity var(--transition);
+  pointer-events:none;
 }
-.year-bar:hover .year-count{opacity:1}
+.year-bar:hover .year-count,.year-bar:focus-visible .year-count,.year-bar.selected .year-count{opacity:1}
 .year-label{
   font-family:var(--mono);font-size:0.62rem;
   color:var(--text4);margin-top:0.5rem;
@@ -156,11 +165,18 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 .year-bar:hover .year-label{color:var(--text2)}
 
 /* ─── RESULTS ─── */
-.results-header{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:0.75rem;margin-bottom:0;border-bottom:1px solid var(--border2);flex-wrap:wrap;gap:0.75rem}
+.results-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:0.85rem;margin-bottom:0;border-bottom:1px solid var(--border2);flex-wrap:wrap;gap:0.75rem}
+.results-header-left{display:flex;align-items:baseline;gap:0.85rem;flex-wrap:wrap}
 .results-header h2{font-family:var(--display);font-size:1.5rem;font-weight:400;letter-spacing:0.03em;text-transform:uppercase}
-.results-meta{display:flex;align-items:center;gap:0.75rem;font-family:var(--mono);font-size:0.72rem;color:var(--text3);flex-wrap:wrap}
-.source-chip{padding:2px 8px;border-radius:3px;background:var(--surface);border:1px solid var(--border);color:var(--text3);cursor:pointer;transition:all var(--transition)}
-.source-chip:hover{border-color:var(--teal);color:var(--teal)}
+.results-controls{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap}
+.sort-select{font-family:var(--mono);font-size:0.72rem;background:var(--surface);color:var(--text2);border:1px solid var(--border2);border-radius:5px;padding:4px 8px;cursor:pointer}
+.sort-select:focus-visible{outline:1px solid var(--teal);border-color:var(--teal)}
+.control-btn{font-family:var(--mono);font-size:0.68rem;padding:4px 10px;border-radius:5px;background:transparent;border:1px solid var(--border2);color:var(--text2);cursor:pointer;transition:all var(--transition)}
+.control-btn:hover:not(:disabled){border-color:var(--teal);color:var(--teal);background:var(--teal-dim)}
+.control-btn:disabled{opacity:0.4;cursor:not-allowed}
+.results-meta{display:flex;align-items:center;gap:0.5rem;font-family:var(--mono);font-size:0.72rem;color:var(--text3);flex-wrap:wrap;padding:0.75rem 0;border-bottom:1px solid var(--border)}
+.source-chip{font-family:var(--mono);font-size:0.72rem;padding:3px 9px;border-radius:3px;background:var(--surface);border:1px solid var(--border);color:var(--text3);cursor:pointer;transition:all var(--transition)}
+.source-chip:hover,.source-chip:focus-visible{border-color:var(--teal);color:var(--teal);outline:none}
 .source-chip.active{border-color:var(--teal);color:var(--teal);background:var(--teal-dim)}
 .results-list{display:flex;flex-direction:column;gap:0}
 .result-card{background:transparent;border:none;border-bottom:1px solid var(--border);border-radius:0;padding:1.25rem 0.25rem;transition:padding var(--transition);animation:slideIn 0.25s ease both;position:relative}
@@ -215,7 +231,7 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
   .search-btn{width:100%;justify-content:center}
   .header-right kbd{display:none}
   .timeline-section{padding:1.25rem}
-  .timeline-bars{height:110px}
+  .timeline-bars{height:134px}
 }
 </style>
 </head>
@@ -224,7 +240,7 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 <header>
   <div class="logo">Bright<span>scope</span></div>
   <div class="header-right">
-    <span><span class="status-dot"></span>8 sources live</span>
+    <span id="headerSourceStatus"><span class="status-dot"></span>8 open sources</span>
     <span><kbd>Ctrl</kbd> <kbd>K</kbd></span>
   </div>
 </header>
@@ -236,31 +252,37 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
   </div>
   <div class="hero-content">
     <h1><span class="halo">Brightscope</span></h1>
-    <p>Search 500M+ papers from arXiv, OpenAlex, Crossref, PubMed, Semantic Scholar, Europe PMC, bioRxiv and DOAJ — plus open patent sources.</p>
-    <div class="hero-status" id="heroStatus">Ready — enter a topic</div>
+    <p>Search open scholarly papers across OpenAlex, Crossref, PubMed, Semantic Scholar, Europe PMC, bioRxiv, DOAJ, and arXiv — plus direct patent search links.</p>
+    <div class="hero-status" id="heroStatus" aria-live="polite">Ready — enter a topic</div>
   </div>
 </section>
 
 <section class="search-section">
   <div class="search-wrap">
     <div class="search-box">
-      <span class="search-icon">⌕</span>
-      <input class="search-input" id="searchInput" placeholder="Enter a research topic, paper title, or keyword..." autocomplete="off">
-      <button class="clear-input" id="clearBtn" onclick="clearInput()" title="Clear">✕</button>
-      <button class="search-btn" id="searchBtn" onclick="runSearch()">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input class="search-input" id="searchInput" type="search" aria-label="Search research papers and patents" placeholder="Enter a research topic, paper title, or keyword..." autocomplete="off">
+      <button type="button" class="clear-input" id="clearBtn" title="Clear search" aria-label="Clear search">✕</button>
+      <button type="button" class="search-btn" id="searchBtn">
         <div class="btn-spin" id="btnSpin"></div>
         <span id="btnText">Search All Sources</span>
       </button>
     </div>
-    <div class="suggestions">
-      <span class="sug" onclick="quickSearch(this)">Graphene</span>
-      <span class="sug" onclick="quickSearch(this)">Quantum computing</span>
-      <span class="sug" onclick="quickSearch(this)">Machine learning</span>
-      <span class="sug" onclick="quickSearch(this)">CRISPR</span>
-      <span class="sug" onclick="quickSearch(this)">Climate change</span>
-      <span class="sug" onclick="quickSearch(this)">Transformer models</span>
-      <span class="sug" onclick="quickSearch(this)">Alzheimer</span>
-      <span class="sug" onclick="quickSearch(this)">Iron ores</span>
+    <div class="search-options">
+      <label class="proxy-toggle" title="Browser security (CORS) blocks direct arXiv requests from static HTML. Enable only if you consent to routing arXiv queries through public CORS proxies.">
+        <input type="checkbox" id="proxyToggle">
+        <span>Allow public CORS proxy fallback (needed for arXiv in browser)</span>
+      </label>
+    </div>
+    <div class="suggestions" id="suggestionsBar">
+      <button type="button" class="sug" data-query="Graphene">Graphene</button>
+      <button type="button" class="sug" data-query="Quantum computing">Quantum computing</button>
+      <button type="button" class="sug" data-query="Machine learning">Machine learning</button>
+      <button type="button" class="sug" data-query="CRISPR">CRISPR</button>
+      <button type="button" class="sug" data-query="Climate change">Climate change</button>
+      <button type="button" class="sug" data-query="Transformer models">Transformer models</button>
+      <button type="button" class="sug" data-query="Alzheimer">Alzheimer</button>
+      <button type="button" class="sug" data-query="Iron ores">Iron ores</button>
     </div>
   </div>
 </section>
@@ -278,29 +300,42 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="stat-header"><span class="icon">◇</span>Top Authors</div>
+      <div class="stat-header"><span class="icon" aria-hidden="true">◇</span>Top Authors</div>
       <div class="stat-list" id="authorsList"><div class="stat-empty">Results will appear here</div></div>
     </div>
     <div class="stat-card">
-      <div class="stat-header"><span class="icon">◆</span>Top Topics</div>
+      <div class="stat-header"><span class="icon" aria-hidden="true">◆</span>Top Topics</div>
       <div class="stat-list" id="topicsList"><div class="stat-empty">Results will appear here</div></div>
     </div>
     <div class="stat-card">
-      <div class="stat-header"><span class="icon">▤</span>Top Papers</div>
+      <div class="stat-header"><span class="icon" aria-hidden="true">▤</span>Top Papers</div>
       <div class="stat-list" id="papersList"><div class="stat-empty">Results will appear here</div></div>
     </div>
     <div class="stat-card">
-      <div class="stat-header"><span class="icon">▷</span>Recent Patents</div>
+      <div class="stat-header"><span class="icon" aria-hidden="true">▷</span>Patent Portals</div>
       <div class="stat-list" id="patentsList"><div class="stat-empty">Results will appear here</div></div>
     </div>
   </div>
 
   <div class="results-header">
-    <h2>All Results</h2>
-    <div class="results-meta" id="resultsMeta">
-      <span id="resultsCount">0</span>
+    <div class="results-header-left">
+      <h2>All Results</h2>
+      <span id="resultsCount" style="font-family:var(--mono);font-size:0.75rem;color:var(--text3)">0 results</span>
+    </div>
+    <div class="results-controls">
+      <label for="sortSelect" style="font-family:var(--mono);font-size:0.7rem;color:var(--text3)">Sort:</label>
+      <select id="sortSelect" class="sort-select" aria-label="Sort results">
+        <option value="relevance">Relevance</option>
+        <option value="citations">Most cited</option>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+      <button type="button" class="control-btn" id="resetFiltersBtn" style="display:none">Reset filters</button>
+      <button type="button" class="control-btn" id="exportBibtexBtn" disabled>Export BibTeX</button>
+      <button type="button" class="control-btn" id="exportJsonBtn" disabled>Export JSON</button>
     </div>
   </div>
+  <div class="results-meta" id="resultsMeta" style="display:none"></div>
   <div class="results-list" id="resultsList">
     <div class="empty-state">
       <div class="empty-icon">◯</div>
@@ -312,7 +347,7 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 <section class="log-section">
   <div class="log-header">
     <span>Activity Log</span>
-    <button class="log-clear" onclick="clearLog()">Clear</button>
+    <button type="button" class="log-clear" id="logClearBtn">Clear</button>
   </div>
   <div class="log-box" id="logBox">
     <div class="log-line"><span class="prefix">›</span><span>Idle.</span></div>
@@ -320,11 +355,11 @@ kbd{font-family:var(--mono);font-size:0.65rem;padding:2px 6px;border-radius:3px;
 </section>
 
 <footer class="footer">
-  <div>Brightscope — Research Aggregator</div>
-  <div><a href="https://github.com/Gitcoder12/Brightscope" target="_blank" rel="noopener">GitHub</a></div>
+  <div>Brightscope — Open Scholarly Research Aggregator</div>
+  <div><a href="https://github.com/Gitcoder12/Brightscope" target="_blank" rel="noopener noreferrer">GitHub</a></div>
 </footer>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // ═══════════════════════════════════════════════════════════
@@ -335,6 +370,9 @@ let filteredResults = [];
 let lastQuery = '';
 let selectedYear = null;
 let selectedSource = null;
+let sortMode = 'relevance';
+let activeSearchId = 0;
+let activeAbortController = null;
 
 // ═══════════════════════════════════════════════════════════
 //  LOGGING
@@ -344,38 +382,67 @@ function log(msg, type) {
   const line = document.createElement('div');
   line.className = 'log-line' + (type ? ' ' + type : '');
   const prefix = type === 'err' ? '✗' : type === 'warn' ? '!' : '›';
-  line.innerHTML = `<span class="prefix">${prefix}</span><span>${escapeHtml(msg)}</span>`;
+  const prefixSpan = document.createElement('span');
+  prefixSpan.className = 'prefix';
+  prefixSpan.textContent = prefix;
+  const textSpan = document.createElement('span');
+  textSpan.textContent = String(msg);
+  line.appendChild(prefixSpan);
+  line.appendChild(textSpan);
   box.appendChild(line);
   box.scrollTop = box.scrollHeight;
 }
 function clearLog() {
-  document.getElementById('logBox').innerHTML = '<div class="log-line"><span class="prefix">›</span><span>Idle.</span></div>';
+  const box = document.getElementById('logBox');
+  box.innerHTML = '<div class="log-line"><span class="prefix">›</span><span>Idle.</span></div>';
 }
 
 // ═══════════════════════════════════════════════════════════
-//  HELPERS
+//  SECURITY & HELPERS
 // ═══════════════════════════════════════════════════════════
 function escapeHtml(s) {
   if (s === undefined || s === null) return '';
   return String(s)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
+
 function stripHtml(s) {
-  const tmp = document.createElement('div');
-  tmp.innerHTML = s;
-  return tmp.textContent || tmp.innerText || '';
+  if (s === undefined || s === null) return '';
+  const doc = new DOMParser().parseFromString(String(s), 'text/html');
+  return (doc.body?.textContent || '').replace(/\s+/g, ' ').trim();
 }
+
+function safeUrl(u) {
+  if (!u || typeof u !== 'string') return null;
+  const trimmed = u.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.href;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 function setHeroStatus(text, isWorking) {
   const el = document.getElementById('heroStatus');
   el.textContent = text;
   el.style.color = isWorking ? '#00e0b8' : '';
 }
+
 function setBusy(on) {
   document.getElementById('searchBtn').disabled = on;
   document.getElementById('btnSpin').style.display = on ? 'block' : 'none';
   document.getElementById('btnText').textContent = on ? 'Searching...' : 'Search All Sources';
 }
+
 let _toastTimer;
 function toast(msg) {
   const t = document.getElementById('toast');
@@ -384,92 +451,150 @@ function toast(msg) {
   clearTimeout(_toastTimer);
   _toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
 }
+
 function clearInput() {
   const input = document.getElementById('searchInput');
   input.value = '';
   input.focus();
   updateClearBtn();
 }
+
 function updateClearBtn() {
   const btn = document.getElementById('clearBtn');
   btn.classList.toggle('visible', Boolean(document.getElementById('searchInput').value));
 }
 
+function isProxyFallbackEnabled() {
+  return Boolean(document.getElementById('proxyToggle')?.checked);
+}
+
 // ═══════════════════════════════════════════════════════════
-//  CORS-PROXY FETCH CHAIN
+//  TIMEOUT & OPTIONAL CORS-PROXY FETCH
 // ═══════════════════════════════════════════════════════════
-const CORS_PROXIES = [
-  { name: 'direct',     build: url => url },
+async function fetchBodyWithTimeout(url, mode, options = {}, timeoutMs = 12000, parentSignal = null) {
+  const controller = new AbortController();
+  const onParentAbort = () => controller.abort(parentSignal.reason);
+  if (parentSignal) {
+    if (parentSignal.aborted) {
+      controller.abort(parentSignal.reason);
+    } else {
+      parentSignal.addEventListener('abort', onParentAbort, { once: true });
+    }
+  }
+  const timer = setTimeout(() => controller.abort(new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s`)), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    if (!res.ok) {
+      const err = new Error(`HTTP ${res.status}`);
+      err.status = res.status;
+      throw err;
+    }
+    return mode === 'json' ? await res.json() : await res.text();
+  } finally {
+    clearTimeout(timer);
+    if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+  }
+}
+
+const OPT_IN_CORS_PROXIES = [
   { name: 'allorigins', build: url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}` },
   { name: 'codetabs',   build: url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}` },
   { name: 'corsproxy',  build: url => `https://corsproxy.io/?${encodeURIComponent(url)}` },
 ];
 
-async function fetchWithProxy(targetUrl, options = {}) {
-  let lastErr = null;
-  for (const proxy of CORS_PROXIES) {
-    try {
-      const url = proxy.build(targetUrl);
-      const res = await fetch(url, { ...options, signal: AbortSignal.timeout(15000) });
-      if (res.ok) return { res, proxy: proxy.name };
-      lastErr = new Error(`${proxy.name} HTTP ${res.status}`);
-    } catch (e) { lastErr = e; }
+async function fetchTextDirectOrOptInProxy(targetUrl, options = {}, parentSignal = null) {
+  try {
+    const text = await fetchBodyWithTimeout(targetUrl, 'text', options, 9000, parentSignal);
+    return { text, transport: 'direct' };
+  } catch (directErr) {
+    if (parentSignal?.aborted) throw directErr;
+    if (!isProxyFallbackEnabled()) {
+      directErr.needsProxyOptIn = true;
+      throw directErr;
+    }
+    let lastErr = directErr;
+    for (const proxy of OPT_IN_CORS_PROXIES) {
+      if (parentSignal?.aborted) throw lastErr;
+      try {
+        const text = await fetchBodyWithTimeout(proxy.build(targetUrl), 'text', options, 8000, parentSignal);
+        return { text, transport: proxy.name };
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    throw lastErr;
   }
-  throw lastErr || new Error('All proxies failed');
 }
 
 // ═══════════════════════════════════════════════════════════
 //  TOPIC IMAGE (Wikipedia)
 // ═══════════════════════════════════════════════════════════
-async function fetchTopicImage(topic) {
+async function fetchTopicImage(topic, signal) {
   try {
     const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`;
-    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data.originalimage?.source || data.thumbnail?.source || null;
-  } catch { return null; }
+    const data = await fetchBodyWithTimeout(url, 'json', { headers: { Accept: 'application/json' } }, 5000, signal);
+    return safeUrl(data.originalimage?.source || data.thumbnail?.source || '');
+  } catch {
+    return null;
+  }
 }
-async function updateHeroImage(topic) {
+
+async function updateHeroImage(topic, searchId, signal) {
   const heroEl = document.getElementById('hero');
   const imgWrap = document.getElementById('heroImage');
   const imgEl = document.getElementById('heroImageImg');
   heroEl.classList.remove('has-image');
   imgWrap.style.display = 'none';
-  imgEl.src = '';
+  imgEl.removeAttribute('src');
   if (!topic) return;
-  const imgUrl = await fetchTopicImage(topic);
-  if (!imgUrl) return;
-  imgEl.onload = () => { imgWrap.style.display = 'block'; heroEl.classList.add('has-image'); };
-  imgEl.onerror = () => { imgWrap.style.display = 'none'; heroEl.classList.remove('has-image'); };
+  const imgUrl = await fetchTopicImage(topic, signal);
+  if (!imgUrl || searchId !== activeSearchId) return;
+  imgEl.onload = () => {
+    if (searchId !== activeSearchId) return;
+    imgWrap.style.display = 'block';
+    heroEl.classList.add('has-image');
+  };
+  imgEl.onerror = () => {
+    imgWrap.style.display = 'none';
+    heroEl.classList.remove('has-image');
+  };
   imgEl.src = imgUrl;
 }
 
 // ═══════════════════════════════════════════════════════════
 //  SEARCH FLOW
 // ═══════════════════════════════════════════════════════════
-function quickSearch(el) {
-  document.getElementById('searchInput').value = el.textContent;
-  updateClearBtn();
-  runSearch();
-}
-
 async function runSearch() {
   const query = document.getElementById('searchInput').value.trim();
   if (!query) return;
+
+  // Cancel any in-flight search so stale responses never overwrite newer results
+  if (activeAbortController) {
+    activeAbortController.abort();
+  }
+  const searchId = ++activeSearchId;
+  const controller = new AbortController();
+  activeAbortController = controller;
+  const { signal } = controller;
+
   lastQuery = query;
   selectedYear = null;
   selectedSource = null;
   try { localStorage.setItem('brightscope_last', query); } catch {}
+  try {
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set('q', query);
+    window.history.replaceState(null, '', nextUrl.toString());
+  } catch {}
 
   clearLog();
   allResults = [];
   filteredResults = [];
   setBusy(true);
   setHeroStatus(`Searching for "${query}"...`, true);
-  log(`Searching for "${query}" across 8 sources...`);
+  log(`Searching for "${query}" across 8 open scholarly sources...`);
 
-  updateHeroImage(query);
+  updateHeroImage(query, searchId, signal);
   const t0 = performance.now();
 
   resetStatCard('authorsList');
@@ -478,34 +603,64 @@ async function runSearch() {
   resetStatCard('patentsList');
   document.getElementById('timelineSection').classList.remove('visible');
 
-  // Fire all sources in parallel — each independently fails gracefully
-  const [arxiv, openalex, crossref, pubmed, semanticscholar, europepmc, biorxiv, doaj, patents] = await Promise.all([
-    fetchArxiv(query),
-    fetchOpenAlex(query),
-    fetchCrossref(query),
-    fetchPubMed(query),
-    fetchSemanticScholar(query),
-    fetchEuropePMC(query),
-    fetchBiorxiv(query),
-    fetchDoaj(query),
-    buildPatentLinks(query),
+  // Fire all sources in parallel — each tracks its own ok/error status
+  const providerRuns = await Promise.all([
+    runProvider('OpenAlex', () => fetchOpenAlex(query, signal)),
+    runProvider('Crossref', () => fetchCrossref(query, signal)),
+    runProvider('PubMed', () => fetchPubMed(query, signal)),
+    runProvider('Semantic Scholar', () => fetchSemanticScholar(query, signal)),
+    runProvider('Europe PMC', () => fetchEuropePMC(query, signal)),
+    runProvider('bioRxiv', () => fetchBiorxiv(query, signal)),
+    runProvider('DOAJ', () => fetchDoaj(query, signal)),
+    runProvider('arXiv', () => fetchArxiv(query, signal)),
   ]);
 
-  allResults = dedupe([
-    ...arxiv, ...openalex, ...crossref, ...pubmed,
-    ...semanticscholar, ...europepmc, ...biorxiv, ...doaj,
-    ...patents,
-  ]);
-  filteredResults = [...allResults];
+  if (searchId !== activeSearchId) return;
+
+  const patents = buildPatentLinks(query);
+  const allPapers = providerRuns.flatMap(r => r.items);
+  const okCount = providerRuns.filter(r => r.ok).length;
+  const errCount = providerRuns.length - okCount;
+
+  allResults = dedupe([...allPapers, ...patents]);
+  applyFilters();
 
   const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
   const paperCount = allResults.filter(r => r.type === 'paper').length;
   const patentCount = patents.length;
-  log(`Done in ${elapsed}s · ${paperCount} papers + ${patentCount} patent links`, 'ok');
+  log(
+    `Done in ${elapsed}s · ${paperCount} unique papers (${okCount}/${providerRuns.length} sources ok${errCount ? `, ${errCount} unavailable` : ''}) + ${patentCount} patent portals`,
+    errCount === providerRuns.length ? 'warn' : 'ok'
+  );
 
-  renderAll();
-  setHeroStatus(`${allResults.length} results for "${query}"`, false);
+  const headerStatus = document.getElementById('headerSourceStatus');
+  headerStatus.innerHTML = `<span class="status-dot"></span>${okCount}/${providerRuns.length} sources ok`;
+
+  renderTimeline();
+  setHeroStatus(
+    paperCount > 0
+      ? `${paperCount} papers + ${patentCount} patent portals for "${query}"`
+      : `0 papers (${okCount}/${providerRuns.length} sources ok) + ${patentCount} patent portals`,
+    false
+  );
   setBusy(false);
+}
+
+async function runProvider(name, fn) {
+  try {
+    const items = await fn();
+    return { name, ok: true, items: Array.isArray(items) ? items : [] };
+  } catch (e) {
+    if (e?.name === 'AbortError' && activeAbortController?.signal?.aborted) {
+      return { name, ok: false, items: [] };
+    }
+    if (e?.needsProxyOptIn) {
+      log(`${name}: direct request blocked (browser CORS) — enable "Allow public CORS proxy fallback" to query ${name}`, 'warn');
+    } else {
+      log(`${name} unavailable: ${e?.message || 'request failed'}`, 'err');
+    }
+    return { name, ok: false, items: [] };
+  }
 }
 
 function resetStatCard(id) {
@@ -513,16 +668,60 @@ function resetStatCard(id) {
 }
 
 function normalizeTitle(t) {
-  return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 80);
+  return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
 }
+
+function normalizeDoi(doi) {
+  if (!doi || typeof doi !== 'string') return '';
+  return doi.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '').toLowerCase();
+}
+
 function dedupe(items) {
-  const seen = new Set();
+  const byTitle = new Map();
+  const byDoi = new Map();
   const out = [];
-  for (const it of items) {
-    const key = it.type === 'paper' ? normalizeTitle(it.title) : 'patent:' + it.url;
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push(it);
+
+  for (const raw of items) {
+    if (!raw || typeof raw !== 'object') continue;
+    const isPatent = raw.type === 'patent';
+    const titleKey = isPatent ? `patent:${raw.url}` : normalizeTitle(raw.title);
+    const doiKey = isPatent ? '' : normalizeDoi(raw.doi);
+    if (!titleKey && !doiKey) continue;
+
+    let matchIdx = -1;
+    if (doiKey && byDoi.has(doiKey)) matchIdx = byDoi.get(doiKey);
+    else if (titleKey && byTitle.has(titleKey)) matchIdx = byTitle.get(titleKey);
+
+    if (matchIdx >= 0) {
+      const existing = out[matchIdx];
+      const sources = new Set(existing.sources || [existing.source].filter(Boolean));
+      if (raw.source) sources.add(raw.source);
+      existing.sources = Array.from(sources);
+
+      if ((raw.citedBy || 0) > (existing.citedBy || 0)) existing.citedBy = raw.citedBy;
+      if (!existing.abstract && raw.abstract) existing.abstract = raw.abstract;
+      if (!existing.url && raw.url) existing.url = raw.url;
+      if (!existing.pdf && raw.pdf) existing.pdf = raw.pdf;
+      if (!existing.doi && raw.doi) existing.doi = raw.doi;
+      if (!existing.arxivId && raw.arxivId) existing.arxivId = raw.arxivId;
+      if (!existing.venue && raw.venue) existing.venue = raw.venue;
+      if (!existing.year && raw.year) existing.year = raw.year;
+      if ((!existing.authors || !existing.authors.length) && Array.isArray(raw.authors) && raw.authors.length) {
+        existing.authors = raw.authors;
+      }
+      if (doiKey && !byDoi.has(doiKey)) byDoi.set(doiKey, matchIdx);
+      if (titleKey && !byTitle.has(titleKey)) byTitle.set(titleKey, matchIdx);
+    } else {
+      const idx = out.length;
+      const entry = {
+        ...raw,
+        authors: Array.isArray(raw.authors) ? raw.authors : [],
+        sources: raw.source ? [raw.source] : [],
+      };
+      out.push(entry);
+      if (titleKey) byTitle.set(titleKey, idx);
+      if (doiKey) byDoi.set(doiKey, idx);
+    }
   }
   return out;
 }
@@ -530,288 +729,331 @@ function dedupe(items) {
 // ═══════════════════════════════════════════════════════════
 //  SOURCE: arXiv
 // ═══════════════════════════════════════════════════════════
-async function fetchArxiv(query) {
-  try {
-    const target = `https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(query)}&max_results=30&sortBy=relevance`;
-    const { res, proxy } = await fetchWithProxy(target, { headers: { 'Accept': 'application/atom+xml' } });
-    const text = await res.text();
-    const xml = new DOMParser().parseFromString(text, 'text/xml');
-    const entries = Array.from(xml.querySelectorAll('entry'));
-    log(`arXiv: ${entries.length} (via ${proxy})`, 'ok');
-    return entries.map(e => {
-      const id = e.querySelector('id')?.textContent?.trim() || '';
-      const arxivId = id.split('/abs/').pop();
-      return {
-        type: 'paper', source: 'arXiv',
-        title: e.querySelector('title')?.textContent?.trim().replace(/\s+/g, ' ') || '',
-        authors: Array.from(e.querySelectorAll('author > name')).map(n => n.textContent.trim()),
-        year: e.querySelector('published')?.textContent?.slice(0, 4) ? parseInt(e.querySelector('published').textContent.slice(0, 4)) : null,
-        venue: 'arXiv preprint',
-        abstract: e.querySelector('summary')?.textContent?.trim().replace(/\s+/g, ' ').slice(0, 320) || null,
-        url: id || null,
-        pdf: e.querySelector('link[title="pdf"]')?.getAttribute('href') || null,
-        scholarUrl: null, arxivId,
-      };
-    }).filter(r => r.title);
-  } catch (e) { log(`arXiv failed: ${e.message}`, 'err'); return []; }
+async function fetchArxiv(query, signal) {
+  const target = `https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(query)}&max_results=30&sortBy=relevance`;
+  const { text, transport } = await fetchTextDirectOrOptInProxy(target, { headers: { Accept: 'application/atom+xml' } }, signal);
+  const xml = new DOMParser().parseFromString(text, 'text/xml');
+  if (xml.querySelector('parsererror')) throw new Error('Malformed XML');
+  const entries = Array.from(xml.querySelectorAll('entry'));
+  log(`arXiv: ${entries.length} (via ${transport})`, 'ok');
+  return entries.map(e => {
+    const rawId = e.querySelector('id')?.textContent?.trim() || '';
+    const arxivId = rawId.includes('/abs/') ? rawId.split('/abs/').pop() : null;
+    const rawYear = e.querySelector('published')?.textContent?.slice(0, 4);
+    const parsedYear = rawYear ? parseInt(rawYear, 10) : NaN;
+    const title = (e.querySelector('title')?.textContent || '').replace(/\s+/g, ' ').trim();
+    return {
+      type: 'paper',
+      source: 'arXiv',
+      title,
+      authors: Array.from(e.querySelectorAll('author > name')).map(n => (n.textContent || '').trim()).filter(Boolean),
+      year: Number.isFinite(parsedYear) ? parsedYear : null,
+      venue: 'arXiv preprint',
+      abstract: (e.querySelector('summary')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 320) || null,
+      url: safeUrl(rawId),
+      pdf: safeUrl(e.querySelector('link[title="pdf"]')?.getAttribute('href') || ''),
+      scholarUrl: title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(title)}` : null,
+      arxivId,
+    };
+  }).filter(r => r.title);
 }
 
 // ═══════════════════════════════════════════════════════════
 //  SOURCE: OpenAlex
 // ═══════════════════════════════════════════════════════════
-async function fetchOpenAlex(query) {
-  try {
-    const url = `https://api.openalex.org/works?search=${encodeURIComponent(query)}&per_page=50&mailto=brightscope@example.com`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const items = data.results || [];
-    log(`OpenAlex: ${items.length}`, 'ok');
-    return items.map(it => {
-      const doi = it.doi ? it.doi.replace('https://doi.org/', '') : null;
-      return {
-        type: 'paper', source: 'OpenAlex',
-        title: (it.display_name || it.title || '').trim(),
-        authors: (it.authorships || []).map(a => a.author?.display_name).filter(Boolean),
-        year: it.publication_year || null,
-        venue: it.primary_location?.source?.display_name || null,
-        abstract: it.abstract_inverted_index ? invertedToAbstract(it.abstract_inverted_index).slice(0, 320) : null,
-        doi, url: it.doi || it.id,
-        citedBy: it.cited_by_count || 0,
-        scholarUrl: it.display_name ? `https://scholar.google.com/scholar?q=${encodeURIComponent(it.display_name)}` : null,
-      };
-    }).filter(r => r.title);
-  } catch (e) { log(`OpenAlex failed: ${e.message}`, 'err'); return []; }
+async function fetchOpenAlex(query, signal) {
+  const url = `https://api.openalex.org/works?search=${encodeURIComponent(query)}&per_page=50&mailto=brightscope@example.com`;
+  const data = await fetchBodyWithTimeout(url, 'json', { headers: { Accept: 'application/json' } }, 12000, signal);
+  const items = Array.isArray(data?.results) ? data.results : [];
+  log(`OpenAlex: ${items.length}`, 'ok');
+  return items.map(it => {
+    const rawDoi = typeof it.doi === 'string' ? it.doi.trim() : '';
+    const doi = rawDoi ? rawDoi.replace(/^https?:\/\/doi\.org\//i, '') : null;
+    const title = String(it.display_name || it.title || '').replace(/\s+/g, ' ').trim();
+    return {
+      type: 'paper',
+      source: 'OpenAlex',
+      title,
+      authors: (it.authorships || []).map(a => a?.author?.display_name?.trim()).filter(Boolean),
+      year: Number.isInteger(it.publication_year) ? it.publication_year : null,
+      venue: it.primary_location?.source?.display_name || null,
+      abstract: it.abstract_inverted_index ? invertedToAbstract(it.abstract_inverted_index).slice(0, 320) : null,
+      doi,
+      url: safeUrl(rawDoi) || safeUrl(it.id),
+      pdf: safeUrl(it.open_access?.oa_url || ''),
+      citedBy: Number.isFinite(it.cited_by_count) ? it.cited_by_count : 0,
+      scholarUrl: title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(title)}` : null,
+    };
+  }).filter(r => r.title);
 }
+
 function invertedToAbstract(inv) {
   if (!inv || typeof inv !== 'object') return '';
   const words = [];
   for (const [word, positions] of Object.entries(inv)) {
-    for (const pos of positions) words[pos] = word;
+    if (!Array.isArray(positions)) continue;
+    for (const pos of positions) {
+      if (Number.isInteger(pos) && pos >= 0) words[pos] = word;
+    }
   }
-  return words.filter(Boolean).join(' ');
+  return words.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
 }
 
 // ═══════════════════════════════════════════════════════════
 //  SOURCE: Crossref
 // ═══════════════════════════════════════════════════════════
-async function fetchCrossref(query) {
-  try {
-    const url = `https://api.crossref.org/works?query=${encodeURIComponent(query)}&rows=50&select=title,author,issued,abstract,DOI,container-title,type`;
-    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const items = data.message?.items || [];
-    log(`Crossref: ${items.length}`, 'ok');
-    return items
-      .filter(it => it.title && it.title.length && it.type !== 'dataset')
-      .map(it => ({
-        type: 'paper', source: 'Crossref',
-        title: it.title[0],
-        authors: (it.author || []).map(a => [a.given, a.family].filter(Boolean).join(' ')).filter(Boolean),
-        year: it.issued?.['date-parts']?.[0]?.[0] || null,
+async function fetchCrossref(query, signal) {
+  const url = `https://api.crossref.org/works?query=${encodeURIComponent(query)}&rows=50&select=title,author,issued,abstract,DOI,container-title,type,is-referenced-by-count`;
+  const data = await fetchBodyWithTimeout(url, 'json', { headers: { Accept: 'application/json' } }, 12000, signal);
+  const items = Array.isArray(data?.message?.items) ? data.message.items : [];
+  log(`Crossref: ${items.length}`, 'ok');
+  return items
+    .filter(it => it && Array.isArray(it.title) && it.title[0] && it.type !== 'dataset')
+    .map(it => {
+      const title = String(it.title[0]).replace(/\s+/g, ' ').trim();
+      const rawYear = it.issued?.['date-parts']?.[0]?.[0];
+      const parsedYear = Number.isInteger(rawYear) ? rawYear : parseInt(rawYear, 10);
+      return {
+        type: 'paper',
+        source: 'Crossref',
+        title,
+        authors: (it.author || []).map(a => [a?.given, a?.family].filter(Boolean).join(' ').trim()).filter(Boolean),
+        year: Number.isFinite(parsedYear) ? parsedYear : null,
         venue: it['container-title']?.[0] || null,
         abstract: it.abstract ? stripHtml(it.abstract).slice(0, 320) : null,
-        doi: it.DOI,
-        url: it.DOI ? `https://doi.org/${it.DOI}` : null,
-        scholarUrl: `https://scholar.google.com/scholar?q=${encodeURIComponent(it.title[0])}`,
-      }));
-  } catch (e) { log(`Crossref failed: ${e.message}`, 'err'); return []; }
-}
-
-// ═══════════════════════════════════════════════════════════
-//  SOURCE: PubMed
-// ═══════════════════════════════════════════════════════════
-async function fetchPubMed(query) {
-  try {
-    const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${encodeURIComponent(query)}&retmode=json&retmax=30`;
-    const { res: searchRes, proxy } = await fetchWithProxy(searchUrl);
-    const searchData = await searchRes.json();
-    const ids = searchData.esearchresult?.idlist || [];
-    if (!ids.length) { log(`PubMed: 0`, 'ok'); return []; }
-    const summaryUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${ids.join(',')}&retmode=json`;
-    const { res: summaryRes } = await fetchWithProxy(summaryUrl);
-    const summaryData = await summaryRes.json();
-    const result = summaryData.result || {};
-    const papers = ids.map(id => result[id]).filter(Boolean);
-    log(`PubMed: ${papers.length} (via ${proxy})`, 'ok');
-    return papers.map(p => {
-      const doi = (p.articleids || []).find(x => x.idtype === 'doi')?.value || null;
-      return {
-        type: 'paper', source: 'PubMed',
-        title: p.title?.replace(/<[^>]*>/g, '').trim() || '',
-        authors: (p.authors || []).map(a => a.name).filter(Boolean),
-        year: p.pubdate ? parseInt(p.pubdate.slice(0, 4)) || null : null,
-        venue: p.fulljournalname || p.source || null,
-        abstract: null, doi,
-        url: `https://pubmed.ncbi.nlm.nih.gov/${p.uid}/`,
-        scholarUrl: p.title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}` : null,
-        pubmedId: p.uid,
+        doi: it.DOI || null,
+        url: it.DOI ? safeUrl(`https://doi.org/${it.DOI}`) : null,
+        citedBy: Number.isFinite(it['is-referenced-by-count']) ? it['is-referenced-by-count'] : 0,
+        scholarUrl: `https://scholar.google.com/scholar?q=${encodeURIComponent(title)}`,
       };
-    }).filter(r => r.title);
-  } catch (e) { log(`PubMed failed: ${e.message}`, 'err'); return []; }
+    });
 }
 
 // ═══════════════════════════════════════════════════════════
-//  SOURCE: Semantic Scholar  (200M+ papers, CORS enabled)
+//  SOURCE: PubMed (direct CORS-enabled NCBI E-utilities)
 // ═══════════════════════════════════════════════════════════
-async function fetchSemanticScholar(query) {
-  try {
-    const url = `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(query)}&limit=30&fields=title,authors,year,abstract,externalIds,venue,citationCount,openAccessPdf`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const items = data.data || [];
-    log(`Semantic Scholar: ${items.length}`, 'ok');
-    return items.map(it => {
-      const doi = it.externalIds?.DOI || null;
-      const arxivId = it.externalIds?.ArXiv || null;
-      let url = null;
-      if (doi) url = `https://doi.org/${doi}`;
-      else if (arxivId) url = `https://arxiv.org/abs/${arxivId}`;
-      return {
-        type: 'paper', source: 'Semantic Scholar',
-        title: (it.title || '').trim(),
-        authors: (it.authors || []).map(a => a.name).filter(Boolean),
-        year: it.year || null,
-        venue: it.venue || null,
-        abstract: it.abstract ? it.abstract.slice(0, 320) : null,
-        doi, arxivId, url,
-        citedBy: it.citationCount || 0,
-        pdf: it.openAccessPdf?.url || null,
-        scholarUrl: it.title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(it.title)}` : null,
-      };
-    }).filter(r => r.title);
-  } catch (e) { log(`Semantic Scholar failed: ${e.message}`, 'err'); return []; }
+async function fetchPubMed(query, signal) {
+  const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${encodeURIComponent(query)}&retmode=json&retmax=30`;
+  const searchData = await fetchBodyWithTimeout(searchUrl, 'json', { headers: { Accept: 'application/json' } }, 12000, signal);
+  const ids = Array.isArray(searchData?.esearchresult?.idlist) ? searchData.esearchresult.idlist.filter(Boolean) : [];
+  if (!ids.length) {
+    log('PubMed: 0', 'ok');
+    return [];
+  }
+  const summaryUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${encodeURIComponent(ids.join(','))}&retmode=json`;
+  const summaryData = await fetchBodyWithTimeout(summaryUrl, 'json', { headers: { Accept: 'application/json' } }, 12000, signal);
+  const result = summaryData?.result || {};
+  const papers = ids.map(id => result[id]).filter(Boolean);
+  log(`PubMed: ${papers.length}`, 'ok');
+  return papers.map(p => {
+    const title = stripHtml(p.title || '');
+    const doi = (p.articleids || []).find(x => x?.idtype === 'doi')?.value || null;
+    const parsedYear = p.pubdate ? parseInt(String(p.pubdate).slice(0, 4), 10) : NaN;
+    return {
+      type: 'paper',
+      source: 'PubMed',
+      title,
+      authors: (p.authors || []).map(a => (a?.name || '').trim()).filter(Boolean),
+      year: Number.isFinite(parsedYear) ? parsedYear : null,
+      venue: p.fulljournalname || p.source || null,
+      abstract: null,
+      doi,
+      url: p.uid ? safeUrl(`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(String(p.uid))}/`) : null,
+      scholarUrl: title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(title)}` : null,
+      pubmedId: p.uid || null,
+    };
+  }).filter(r => r.title);
 }
 
 // ═══════════════════════════════════════════════════════════
-//  SOURCE: Europe PMC  (open biomedical)
+//  SOURCE: Semantic Scholar
 // ═══════════════════════════════════════════════════════════
-async function fetchEuropePMC(query) {
-  try {
-    const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(query)}&format=json&pageSize=30&resultType=core`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const items = data.resultList?.result || [];
-    log(`Europe PMC: ${items.length}`, 'ok');
-    return items.map(it => ({
-      type: 'paper', source: 'Europe PMC',
-      title: (it.title || '').replace(/<[^>]*>/g, '').trim(),
-      authors: it.authorString ? it.authorString.split(', ').map(a => a.trim()) : [],
-      year: it.pubYear ? parseInt(it.pubYear) : null,
+async function fetchSemanticScholar(query, signal) {
+  const url = `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(query)}&limit=30&fields=title,authors,year,abstract,externalIds,venue,citationCount,openAccessPdf`;
+  const data = await fetchBodyWithTimeout(url, 'json', { headers: { Accept: 'application/json' } }, 12000, signal);
+  const items = Array.isArray(data?.data) ? data.data : [];
+  log(`Semantic Scholar: ${items.length}`, 'ok');
+  return items.map(it => {
+    const doi = it.externalIds?.DOI || null;
+    const arxivId = it.externalIds?.ArXiv || null;
+    let urlLink = null;
+    if (doi) urlLink = safeUrl(`https://doi.org/${doi}`);
+    else if (arxivId) urlLink = safeUrl(`https://arxiv.org/abs/${arxivId}`);
+    const title = String(it.title || '').replace(/\s+/g, ' ').trim();
+    return {
+      type: 'paper',
+      source: 'Semantic Scholar',
+      title,
+      authors: (it.authors || []).map(a => (a?.name || '').trim()).filter(Boolean),
+      year: Number.isInteger(it.year) ? it.year : null,
+      venue: it.venue || null,
+      abstract: it.abstract ? stripHtml(it.abstract).slice(0, 320) : null,
+      doi,
+      arxivId,
+      url: urlLink,
+      citedBy: Number.isFinite(it.citationCount) ? it.citationCount : 0,
+      pdf: safeUrl(it.openAccessPdf?.url || ''),
+      scholarUrl: title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(title)}` : null,
+    };
+  }).filter(r => r.title);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SOURCE: Europe PMC
+// ═══════════════════════════════════════════════════════════
+async function fetchEuropePMC(query, signal) {
+  const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(query)}&format=json&pageSize=30&resultType=core`;
+  const data = await fetchBodyWithTimeout(url, 'json', { headers: { Accept: 'application/json' } }, 12000, signal);
+  const items = Array.isArray(data?.resultList?.result) ? data.resultList.result : [];
+  log(`Europe PMC: ${items.length}`, 'ok');
+  return items.map(it => {
+    const title = stripHtml(it.title || '');
+    const parsedYear = it.pubYear ? parseInt(it.pubYear, 10) : NaN;
+    return {
+      type: 'paper',
+      source: 'Europe PMC',
+      title,
+      authors: it.authorString ? it.authorString.split(', ').map(a => a.trim()).filter(Boolean) : [],
+      year: Number.isFinite(parsedYear) ? parsedYear : null,
       venue: it.journalTitle || null,
       abstract: it.abstractText ? stripHtml(it.abstractText).slice(0, 320) : null,
       doi: it.doi || null,
-      url: it.doi ? `https://doi.org/${it.doi}` : (it.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${it.pmid}/` : null),
-      citedBy: it.citedByCount || 0,
-      scholarUrl: it.title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(it.title)}` : null,
-    })).filter(r => r.title);
-  } catch (e) { log(`Europe PMC failed: ${e.message}`, 'err'); return []; }
+      url: it.doi
+        ? safeUrl(`https://doi.org/${it.doi}`)
+        : (it.pmid ? safeUrl(`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(String(it.pmid))}/`) : null),
+      citedBy: Number.isFinite(it.citedByCount) ? it.citedByCount : 0,
+      scholarUrl: title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(title)}` : null,
+    };
+  }).filter(r => r.title);
 }
 
 // ═══════════════════════════════════════════════════════════
-//  SOURCE: bioRxiv  (life sciences preprints)
+//  SOURCE: bioRxiv (via Europe PMC full-text preprint index, CORS-enabled)
 // ═══════════════════════════════════════════════════════════
-async function fetchBiorxiv(query) {
-  try {
-    const url = `https://api.biorxiv.org/details/biorxiv/2015-01-01/${new Date().toISOString().slice(0,10)}/0/json`;
-    const { res, proxy } = await fetchWithProxy(url);
-    const data = await res.json();
-    const collection = data.collection || [];
-    const q = query.toLowerCase();
-    const matches = collection.filter(p =>
-      (p.title || '').toLowerCase().includes(q) ||
-      (p.abstract || '').toLowerCase().includes(q)
-    ).slice(0, 20);
-    log(`bioRxiv: ${matches.length} (via ${proxy})`, 'ok');
-    return matches.map(p => ({
-      type: 'paper', source: 'bioRxiv',
-      title: (p.title || '').trim(),
-      authors: p.authors ? p.authors.split(';').map(a => a.trim()) : [],
-      year: p.date ? parseInt(p.date.slice(0, 4)) : null,
+async function fetchBiorxiv(query, signal) {
+  const epmcQuery = `(${query}) AND PUBLISHER:"bioRxiv"`;
+  const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(epmcQuery)}&format=json&pageSize=20&resultType=core`;
+  const data = await fetchBodyWithTimeout(url, 'json', { headers: { Accept: 'application/json' } }, 12000, signal);
+  const items = Array.isArray(data?.resultList?.result) ? data.resultList.result : [];
+  log(`bioRxiv: ${items.length}`, 'ok');
+  return items.map(p => {
+    const title = stripHtml(p.title || '');
+    const parsedYear = p.pubYear ? parseInt(p.pubYear, 10) : NaN;
+    const doi = p.doi || null;
+    return {
+      type: 'paper',
+      source: 'bioRxiv',
+      title,
+      authors: p.authorString ? p.authorString.split(', ').map(a => a.trim()).filter(Boolean) : [],
+      year: Number.isFinite(parsedYear) ? parsedYear : null,
       venue: 'bioRxiv preprint',
-      abstract: p.abstract ? p.abstract.slice(0, 320) : null,
-      doi: p.doi || null,
-      url: p.doi ? `https://doi.org/${p.doi}` : `https://www.biorxiv.org/content/${p.doi}`,
-      scholarUrl: p.title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}` : null,
-    })).filter(r => r.title);
-  } catch (e) { log(`bioRxiv failed: ${e.message}`, 'err'); return []; }
+      abstract: p.abstractText ? stripHtml(p.abstractText).slice(0, 320) : null,
+      doi,
+      url: doi ? safeUrl(`https://doi.org/${doi}`) : null,
+      citedBy: Number.isFinite(p.citedByCount) ? p.citedByCount : 0,
+      scholarUrl: title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(title)}` : null,
+    };
+  }).filter(r => r.title);
 }
 
 // ═══════════════════════════════════════════════════════════
-//  SOURCE: DOAJ  (open access journals)
+//  SOURCE: DOAJ
 // ═══════════════════════════════════════════════════════════
-async function fetchDoaj(query) {
-  try {
-    const url = `https://doaj.org/api/search/articles/${encodeURIComponent(query)}?pageSize=25`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const items = data.results || [];
-    log(`DOAJ: ${items.length}`, 'ok');
-    return items.map(it => {
-      const b = it.bibjson || {};
-      const doi = (b.identifier || []).find(i => i.type === 'doi')?.id || null;
-      return {
-        type: 'paper', source: 'DOAJ',
-        title: (b.title || '').trim(),
-        authors: (b.author || []).map(a => a.name).filter(Boolean),
-        year: b.year ? parseInt(b.year) : null,
-        venue: b.journal?.title || null,
-        abstract: b.abstract ? stripHtml(b.abstract).slice(0, 320) : null,
-        doi,
-        url: b.link ? b.link[0]?.url : (doi ? `https://doi.org/${doi}` : null),
-        scholarUrl: b.title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(b.title)}` : null,
-      };
-    }).filter(r => r.title);
-  } catch (e) { log(`DOAJ failed: ${e.message}`, 'err'); return []; }
+async function fetchDoaj(query, signal) {
+  const url = `https://doaj.org/api/search/articles/${encodeURIComponent(query)}?pageSize=25`;
+  const data = await fetchBodyWithTimeout(url, 'json', { headers: { Accept: 'application/json' } }, 12000, signal);
+  const items = Array.isArray(data?.results) ? data.results : [];
+  log(`DOAJ: ${items.length}`, 'ok');
+  return items.map(it => {
+    const b = it?.bibjson || {};
+    const title = String(b.title || '').replace(/\s+/g, ' ').trim();
+    const doi = Array.isArray(b.identifier) ? b.identifier.find(i => i?.type === 'doi')?.id || null : null;
+    const firstLink = Array.isArray(b.link) ? b.link.find(l => l?.url)?.url : null;
+    const parsedYear = b.year ? parseInt(b.year, 10) : NaN;
+    return {
+      type: 'paper',
+      source: 'DOAJ',
+      title,
+      authors: Array.isArray(b.author) ? b.author.map(a => (a?.name || '').trim()).filter(Boolean) : [],
+      year: Number.isFinite(parsedYear) ? parsedYear : null,
+      venue: b.journal?.title || null,
+      abstract: b.abstract ? stripHtml(b.abstract).slice(0, 320) : null,
+      doi,
+      url: safeUrl(firstLink) || (doi ? safeUrl(`https://doi.org/${doi}`) : null),
+      scholarUrl: title ? `https://scholar.google.com/scholar?q=${encodeURIComponent(title)}` : null,
+    };
+  }).filter(r => r.title);
 }
 
 // ═══════════════════════════════════════════════════════════
-//  SOURCE: Patents
+//  SOURCE: Patent Portals
 // ═══════════════════════════════════════════════════════════
-async function buildPatentLinks(query) {
+function buildPatentLinks(query) {
   const q = encodeURIComponent(query);
   return [
-    { type: 'patent', source: 'Google Patents',   title: `Search Google Patents for "${query}"`,   description: `Open live patent search results in Google Patents.`,   url: `https://patents.google.com/?q=${q}` },
-    { type: 'patent', source: 'USPTO',            title: `Search USPTO for "${query}"`,            description: `Open the USPTO patent search portal.`,              url: `https://ppubs.uspto.gov/pubwebapps/rest/patent/search` },
-    { type: 'patent', source: 'WIPO PATENTSCOPE', title: `Search WIPO PATENTSCOPE for "${query}"`, description: `Open WIPO PATENTSCOPE for international patents.`,  url: `https://patentscope.wipo.int/search/en/result.jsf?query=${q}` },
+    {
+      type: 'patent',
+      source: 'Google Patents',
+      title: `Search Google Patents for "${query}"`,
+      description: 'Open live worldwide patent search results in Google Patents.',
+      url: `https://patents.google.com/?q=${q}`,
+    },
+    {
+      type: 'patent',
+      source: 'Espacenet',
+      title: `Search Espacenet for "${query}"`,
+      description: 'Open European Patent Office (Espacenet) search for this query.',
+      url: `https://worldwide.espacenet.com/patent/search?q=${q}`,
+    },
+    {
+      type: 'patent',
+      source: 'WIPO PATENTSCOPE',
+      title: `Search WIPO PATENTSCOPE for "${query}"`,
+      description: 'Open WIPO PATENTSCOPE for international PCT and national patents.',
+      url: `https://patentscope.wipo.int/search/en/result.jsf?query=${q}`,
+    },
+    {
+      type: 'patent',
+      source: 'USPTO',
+      title: `Open USPTO Patent Public Search for "${query}"`,
+      description: 'Open the official USPTO Patent Public Search portal (paste your topic in the USPTO search field).',
+      url: 'https://ppubs.uspto.gov/pubwebapp/static/pages/ppubsbasic.html',
+    },
   ];
 }
 
 // ═══════════════════════════════════════════════════════════
-//  RENDER
+//  RENDER: TIMELINE
 // ═══════════════════════════════════════════════════════════
-function renderAll() {
-  renderTimeline();
-  renderStats();
-  renderResults();
-}
-
-// ─── TIMELINE (year-wise chart) ───
 function renderTimeline() {
-  const papers = allResults.filter(r => r.type === 'paper' && r.year);
-  if (!papers.length) { document.getElementById('timelineSection').classList.remove('visible'); return; }
+  const papers = allResults.filter(r => r.type === 'paper' && Number.isInteger(r.year));
+  if (!papers.length) {
+    document.getElementById('timelineSection').classList.remove('visible');
+    return;
+  }
 
   const yearCounts = {};
   papers.forEach(p => { yearCounts[p.year] = (yearCounts[p.year] || 0) + 1; });
 
   const currentYear = new Date().getFullYear();
   const years = Object.keys(yearCounts).map(Number).sort((a, b) => a - b);
-  const minYear = Math.max(currentYear - 24, Math.min(...years));
-  const maxYear = currentYear;
+  const dataMin = years[0];
+  const dataMax = years[years.length - 1];
 
-  const range = [];
-  for (let y = minYear; y <= maxYear; y++) {
-    range.push({ year: y, count: yearCounts[y] || 0 });
+  let range = [];
+  if (dataMax - dataMin <= 29) {
+    const startYear = dataMin;
+    const endYear = Math.max(dataMax, Math.min(currentYear, dataMin + 29));
+    for (let y = startYear; y <= endYear; y++) {
+      range.push({ year: y, count: yearCounts[y] || 0 });
+    }
+  } else {
+    // Wide historical span: show every year present in the dataset so no peak is dropped
+    range = years.map(y => ({ year: y, count: yearCounts[y] }));
   }
 
   const maxCount = Math.max(...range.map(r => r.count), 1);
-
-  // Meta stats
-  const peak = range.reduce((best, r) => r.count > best.count ? r : best, { year: 0, count: 0 });
+  const peak = range.reduce((best, r) => (r.count > best.count ? r : best), range[0]);
   const recentPapers = papers.filter(p => p.year >= currentYear - 4).length;
   const avgYear = Math.round(papers.reduce((s, p) => s + p.year, 0) / papers.length);
 
@@ -819,29 +1061,29 @@ function renderTimeline() {
     <span>Most active: <b>${peak.year} (${peak.count})</b></span>
     <span>Last 5 years: <b>${recentPapers}</b></span>
     <span>Avg year: <b>${avgYear}</b></span>
-    ${selectedYear ? `<button class="timeline-clear" onclick="clearYearFilter()">Clear filter ×</button>` : ''}
+    ${selectedYear ? `<button type="button" class="timeline-clear" data-action="clear-year">Clear year ×</button>` : ''}
   `;
 
   document.getElementById('timelineBars').innerHTML = range.map(r => {
-    const height = (r.count / maxCount) * 100;
+    const height = r.count > 0 ? Math.max((r.count / maxCount) * 100, 4) : 2;
     const isSelected = selectedYear === r.year;
     const isDimmed = selectedYear && !isSelected;
     return `
-      <div class="year-bar ${isSelected ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''}"
-           onclick="toggleYearFilter(${r.year})"
-           title="${r.year}: ${r.count} papers">
+      <button type="button" class="year-bar ${isSelected ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''}"
+           data-year="${r.year}"
+           aria-pressed="${isSelected ? 'true' : 'false'}"
+           title="${r.year}: ${r.count} paper${r.count === 1 ? '' : 's'}">
         <span class="year-count">${r.count}</span>
         <div class="year-fill" style="height:${height}%"></div>
         <div class="year-label">${String(r.year).slice(-2)}</div>
-      </div>`;
+      </button>`;
   }).join('');
 
   document.getElementById('timelineSection').classList.add('visible');
 }
 
 function toggleYearFilter(year) {
-  if (selectedYear === year) { clearYearFilter(); return; }
-  selectedYear = year;
+  selectedYear = selectedYear === year ? null : year;
   applyFilters();
   renderTimeline();
 }
@@ -852,21 +1094,54 @@ function clearYearFilter() {
   renderTimeline();
 }
 
-function applyFilters() {
-  let items = [...allResults];
-  if (selectedYear) items = items.filter(r => r.type !== 'paper' || r.year === selectedYear);
-  if (selectedSource) items = items.filter(r => r.source === selectedSource);
-  filteredResults = items;
-  renderResults();
-  renderStats();
-}
-
 function toggleSourceFilter(src) {
   selectedSource = selectedSource === src ? null : src;
   applyFilters();
 }
 
-// ─── STATS ───
+function resetAllFilters() {
+  selectedYear = null;
+  selectedSource = null;
+  applyFilters();
+  renderTimeline();
+}
+
+function sortItems(items) {
+  if (sortMode === 'relevance') return items;
+  const papers = items.filter(r => r.type === 'paper');
+  const patents = items.filter(r => r.type === 'patent');
+
+  if (sortMode === 'citations') {
+    papers.sort((a, b) => (b.citedBy || 0) - (a.citedBy || 0) || (b.year || 0) - (a.year || 0));
+  } else if (sortMode === 'newest') {
+    papers.sort((a, b) => (b.year || -1) - (a.year || -1) || (b.citedBy || 0) - (a.citedBy || 0));
+  } else if (sortMode === 'oldest') {
+    papers.sort((a, b) => {
+      const ya = Number.isInteger(a.year) ? a.year : 99999;
+      const yb = Number.isInteger(b.year) ? b.year : 99999;
+      return ya - yb;
+    });
+  }
+  return [...papers, ...patents];
+}
+
+function applyFilters() {
+  let items = [...allResults];
+  if (selectedYear) {
+    items = items.filter(r => r.type !== 'paper' || r.year === selectedYear);
+  }
+  if (selectedSource) {
+    items = items.filter(r => r.source === selectedSource || (Array.isArray(r.sources) && r.sources.includes(selectedSource)));
+  }
+  filteredResults = sortItems(items);
+  document.getElementById('resetFiltersBtn').style.display = (selectedYear || selectedSource) ? 'inline-block' : 'none';
+  renderStats();
+  renderResults();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  RENDER: STATS
+// ═══════════════════════════════════════════════════════════
 function renderStats() {
   const papers = filteredResults.filter(r => r.type === 'paper');
   const patents = filteredResults.filter(r => r.type === 'patent');
@@ -874,11 +1149,11 @@ function renderStats() {
   // Top authors
   const authorCount = {};
   papers.forEach(p => (p.authors || []).forEach(a => { if (a) authorCount[a] = (authorCount[a] || 0) + 1; }));
-  const topAuthors = Object.entries(authorCount).sort((a,b) => b[1]-a[1]).slice(0, 5);
+  const topAuthors = Object.entries(authorCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
   document.getElementById('authorsList').innerHTML = topAuthors.length
     ? topAuthors.map(([name, count], i) =>
-        `<div class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s" onclick="searchFor(${JSON.stringify(name)})">
-          <span class="name">${escapeHtml(name)}</span><span class="count">${count}</span></div>`).join('')
+        `<button type="button" class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i * 0.04}s" data-search-term="${escapeHtml(name)}">
+          <span class="name" title="${escapeHtml(name)}">${escapeHtml(name)}</span><span class="count">${count}</span></button>`).join('')
     : '<div class="stat-empty">No authors found</div>';
 
   // Top topics
@@ -890,42 +1165,76 @@ function renderStats() {
       wordCount[w] = (wordCount[w] || 0) + 1;
     });
   });
-  const topTopics = Object.entries(wordCount).sort((a,b) => b[1]-a[1]).slice(0, 6);
+  const topTopics = Object.entries(wordCount).sort((a, b) => b[1] - a[1]).slice(0, 6);
   document.getElementById('topicsList').innerHTML = topTopics.length
     ? topTopics.map(([w, count], i) =>
-        `<div class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s" onclick="searchFor(${JSON.stringify(w)})">
-          <span class="name">${escapeHtml(w)}</span><span class="count">${count}</span></div>`).join('')
+        `<button type="button" class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i * 0.04}s" data-search-term="${escapeHtml(w)}">
+          <span class="name">${escapeHtml(w)}</span><span class="count">${count}</span></button>`).join('')
     : '<div class="stat-empty">No topics extracted</div>';
 
-  // Top papers
-  const topPapers = papers.slice(0, 5);
+  // Top papers (ranked by citation count, then recency)
+  const topPapers = [...papers]
+    .sort((a, b) => (b.citedBy || 0) - (a.citedBy || 0) || (b.year || 0) - (a.year || 0))
+    .slice(0, 5);
   document.getElementById('papersList').innerHTML = topPapers.length
-    ? topPapers.map((p, i) =>
-        `<div class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s" ${p.url ? `onclick="window.open('${escapeHtml(p.url)}','_blank')"` : ''}>
-          <span class="name" title="${escapeHtml(p.title)}">${escapeHtml(p.title.slice(0, 60))}${p.title.length > 60 ? '…' : ''}</span>
-          <span class="count">${escapeHtml(p.source)}</span></div>`).join('')
+    ? topPapers.map((p, i) => {
+        const href = safeUrl(p.url);
+        const badge = p.citedBy ? `${p.citedBy} cit.` : escapeHtml(p.source);
+        const label = `${escapeHtml(p.title.slice(0, 58))}${p.title.length > 58 ? '…' : ''}`;
+        if (href) {
+          return `<a class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i * 0.04}s" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+            <span class="name" title="${escapeHtml(p.title)}">${label}</span>
+            <span class="count">${badge}</span></a>`;
+        }
+        return `<div class="stat-item" style="animation:slideIn 0.3s ease both;animation-delay:${i * 0.04}s">
+          <span class="name" title="${escapeHtml(p.title)}">${label}</span>
+          <span class="count">${badge}</span></div>`;
+      }).join('')
     : '<div class="stat-empty">No papers found</div>';
 
   // Patents
   document.getElementById('patentsList').innerHTML = patents.length
-    ? patents.map((p, i) =>
-        `<div class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i*0.04}s" onclick="window.open('${escapeHtml(p.url)}','_blank')">
-          <span class="name">${escapeHtml(p.source)}</span><span class="count">Open</span></div>`).join('')
+    ? patents.map((p, i) => {
+        const href = safeUrl(p.url);
+        return `<a class="stat-item clickable" style="animation:slideIn 0.3s ease both;animation-delay:${i * 0.04}s" href="${escapeHtml(href || '#')}" target="_blank" rel="noopener noreferrer">
+          <span class="name">${escapeHtml(p.source)}</span><span class="count">Open</span></a>`;
+      }).join('')
     : '<div class="stat-empty">No patent links</div>';
 }
 
-// ─── RESULTS ───
+// ═══════════════════════════════════════════════════════════
+//  RENDER: RESULTS
+// ═══════════════════════════════════════════════════════════
 function renderResults() {
   const list = document.getElementById('resultsList');
+  const metaEl = document.getElementById('resultsMeta');
+  const countEl = document.getElementById('resultsCount');
   const items = filteredResults;
 
-  const sourceCounts = {};
-  allResults.forEach(r => { sourceCounts[r.source] = (sourceCounts[r.source] || 0) + 1; });
-  const chips = Object.entries(sourceCounts).sort((a,b) => b[1]-a[1]).map(([src, cnt]) =>
-    `<span class="source-chip ${selectedSource === src ? 'active' : ''}" onclick="toggleSourceFilter('${escapeHtml(src)}')">${escapeHtml(src)}: ${cnt}</span>`).join('');
+  const hasExportable = items.length > 0;
+  document.getElementById('exportBibtexBtn').disabled = !hasExportable;
+  document.getElementById('exportJsonBtn').disabled = !hasExportable;
 
-  document.getElementById('resultsMeta').innerHTML =
-    `<span id="resultsCount">${items.length} result${items.length === 1 ? '' : 's'}${selectedYear ? ` · ${selectedYear}` : ''}</span>${chips}`;
+  countEl.textContent = `${items.length} result${items.length === 1 ? '' : 's'}${selectedYear ? ` · ${selectedYear}` : ''}${selectedSource ? ` · ${selectedSource}` : ''}`;
+
+  const sourceCounts = {};
+  allResults.forEach(r => {
+    const srcs = Array.isArray(r.sources) && r.sources.length ? r.sources : (r.source ? [r.source] : []);
+    srcs.forEach(src => { sourceCounts[src] = (sourceCounts[src] || 0) + 1; });
+  });
+  const chips = Object.entries(sourceCounts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([src, cnt]) =>
+      `<button type="button" class="source-chip ${selectedSource === src ? 'active' : ''}" data-source="${escapeHtml(src)}" aria-pressed="${selectedSource === src ? 'true' : 'false'}">${escapeHtml(src)}: ${cnt}</button>`)
+    .join('');
+
+  if (chips) {
+    metaEl.style.display = 'flex';
+    metaEl.innerHTML = chips;
+  } else {
+    metaEl.style.display = 'none';
+    metaEl.innerHTML = '';
+  }
 
   if (!items.length) {
     list.innerHTML = `<div class="empty-state"><div class="empty-icon">◯</div><p>${allResults.length ? 'No results match the current filter.' : 'No results found.'}</p></div>`;
@@ -935,17 +1244,24 @@ function renderResults() {
   list.innerHTML = items.map((r, i) => {
     const isPatent = r.type === 'patent';
     const metaParts = [];
-    if (r.source) metaParts.push(`<b>${escapeHtml(r.source)}</b>`);
+    const displaySources = Array.isArray(r.sources) && r.sources.length > 1 ? r.sources.join(' + ') : r.source;
+    if (displaySources) metaParts.push(`<b>${escapeHtml(displaySources)}</b>`);
     if (r.venue && r.venue !== r.source) metaParts.push(escapeHtml(r.venue));
     if (r.year) metaParts.push(String(r.year));
-    if (r.authors && r.authors.length) metaParts.push(escapeHtml(r.authors.slice(0, 2).join(', ')) + (r.authors.length > 2 ? ' et al.' : ''));
+    if (Array.isArray(r.authors) && r.authors.length) {
+      metaParts.push(escapeHtml(r.authors.slice(0, 2).join(', ')) + (r.authors.length > 2 ? ' et al.' : ''));
+    }
     if (r.citedBy) metaParts.push(`${r.citedBy} cited`);
 
+    const href = safeUrl(r.url);
+    const pdfHref = safeUrl(r.pdf);
+    const scholarHref = safeUrl(r.scholarUrl);
+
     const actions = [];
-    if (r.url) actions.push(`<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">Open</a>`);
-    if (r.pdf) actions.push(`<a href="${escapeHtml(r.pdf)}" target="_blank" rel="noopener">PDF</a>`);
-    if (r.scholarUrl) actions.push(`<a href="${escapeHtml(r.scholarUrl)}" target="_blank" rel="noopener">Scholar</a>`);
-    if (r.doi || r.arxivId) actions.push(`<button onclick="copyCitation(${i})">Copy Citation</button>`);
+    if (href) actions.push(`<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Open</a>`);
+    if (pdfHref) actions.push(`<a href="${escapeHtml(pdfHref)}" target="_blank" rel="noopener noreferrer">PDF</a>`);
+    if (scholarHref) actions.push(`<a href="${escapeHtml(scholarHref)}" target="_blank" rel="noopener noreferrer">Scholar</a>`);
+    if (!isPatent) actions.push(`<button type="button" data-copy-index="${i}">Copy Citation</button>`);
 
     const abstract = r.abstract
       ? `<div class="result-abstract">${escapeHtml(r.abstract)}</div>`
@@ -957,11 +1273,11 @@ function renderResults() {
       <div class="result-card" style="animation-delay:${Math.min(i * 0.01, 0.3)}s">
         <div class="result-top">
           <div class="result-title">
-            ${r.url ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>` : escapeHtml(r.title)}
+            ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.title)}</a>` : escapeHtml(r.title)}
           </div>
-          <span class="type-badge ${isPatent ? 'patent' : 'paper'}">${isPatent ? 'patent search' : 'paper'}</span>
+          <span class="type-badge ${isPatent ? 'patent' : 'paper'}">${isPatent ? 'patent portal' : 'paper'}</span>
         </div>
-        ${metaParts.length ? `<div class="result-meta">${metaParts.map((p, i) => i === 0 ? `<span>${p}</span>` : `<span class="sep">${p}</span>`).join('')}</div>` : ''}
+        ${metaParts.length ? `<div class="result-meta">${metaParts.map((p, idx) => idx === 0 ? `<span>${p}</span>` : `<span class="sep">${p}</span>`).join('')}</div>` : ''}
         ${abstract}
         ${actions.length ? `<div class="result-actions">${actions.join('')}</div>` : ''}
       </div>`;
@@ -969,48 +1285,156 @@ function renderResults() {
 }
 
 // ═══════════════════════════════════════════════════════════
-//  ACTIONS
+//  ACTIONS & EXPORT
 // ═══════════════════════════════════════════════════════════
 function searchFor(term) {
+  if (!term) return;
   document.getElementById('searchInput').value = term;
   updateClearBtn();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   runSearch();
 }
 
-function copyCitation(index) {
-  const r = filteredResults[index];
-  if (!r) return;
-  const authors = (r.authors || []).join(', ');
-  const venue = r.venue || r.source;
+function formatCitation(r) {
+  const authors = (Array.isArray(r.authors) ? r.authors : []).join(', ');
+  const venue = r.venue || r.source || 'Unknown venue';
   let tail = '';
   if (r.doi) tail = ` https://doi.org/${r.doi}`;
   else if (r.arxivId) tail = ` arXiv:${r.arxivId}`;
-  const citation = `${authors || 'Unknown'} (${r.year || 'n.d.'}). "${r.title}". ${venue}.${tail}`;
+  else if (safeUrl(r.url)) tail = ` ${safeUrl(r.url)}`;
+  return `${authors || 'Unknown'} (${r.year || 'n.d.'}). "${r.title}". ${venue}.${tail}`;
+}
+
+function copyCitation(index) {
+  const r = filteredResults[index];
+  if (!r) return;
+  const citation = formatCitation(r);
 
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(citation).then(() => toast('Citation copied')).catch(() => toast('Copy failed'));
     return;
   }
   const ta = document.createElement('textarea');
-  ta.value = citation; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); toast('Citation copied'); }
-  catch { toast('Copy failed'); }
+  ta.value = citation;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    toast('Citation copied');
+  } catch {
+    toast('Copy failed');
+  }
   document.body.removeChild(ta);
 }
 
+function toBibtex(items) {
+  const sanitize = s => String(s || '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+  return items
+    .filter(r => r.type === 'paper')
+    .map((r, idx) => {
+      const firstAuthor = (r.authors?.[0] || 'paper').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 14) || 'paper';
+      const key = `${firstAuthor}${r.year || 'nd'}_${idx + 1}`;
+      const lines = [
+        `@article{${key},`,
+        `  title = {${sanitize(r.title)}},`,
+      ];
+      if (r.authors?.length) lines.push(`  author = {${sanitize(r.authors.join(' and '))}},`);
+      if (r.year) lines.push(`  year = {${r.year}},`);
+      if (r.venue) lines.push(`  journal = {${sanitize(r.venue)}},`);
+      if (r.doi) lines.push(`  doi = {${sanitize(r.doi)}},`);
+      if (safeUrl(r.url)) lines.push(`  url = {${safeUrl(r.url)}},`);
+      lines.push('}');
+      return lines.join('\n');
+    })
+    .join('\n\n');
+}
+
+function triggerDownload(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 // ═══════════════════════════════════════════════════════════
-//  INPUT BINDING
+//  EVENT BINDINGS (delegated — zero inline dynamic JS)
 // ═══════════════════════════════════════════════════════════
 const searchInput = document.getElementById('searchInput');
 searchInput.addEventListener('input', updateClearBtn);
 searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(); });
 
+document.getElementById('searchBtn').addEventListener('click', runSearch);
+document.getElementById('clearBtn').addEventListener('click', clearInput);
+document.getElementById('logClearBtn').addEventListener('click', clearLog);
+document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+
+document.getElementById('sortSelect').addEventListener('change', e => {
+  sortMode = e.target.value;
+  applyFilters();
+});
+
+document.getElementById('exportBibtexBtn').addEventListener('click', () => {
+  const bib = toBibtex(filteredResults);
+  if (!bib) { toast('No papers to export'); return; }
+  const slug = (lastQuery || 'brightscope').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) || 'results';
+  triggerDownload(`brightscope-${slug}.bib`, bib, 'application/x-bibtex;charset=utf-8');
+  toast('Exported BibTeX');
+});
+
+document.getElementById('exportJsonBtn').addEventListener('click', () => {
+  if (!filteredResults.length) { toast('No results to export'); return; }
+  const slug = (lastQuery || 'brightscope').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) || 'results';
+  const payload = JSON.stringify({ query: lastQuery, exportedAt: new Date().toISOString(), count: filteredResults.length, results: filteredResults }, null, 2);
+  triggerDownload(`brightscope-${slug}.json`, payload, 'application/json;charset=utf-8');
+  toast('Exported JSON');
+});
+
+document.getElementById('suggestionsBar').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-query]');
+  if (btn) searchFor(btn.dataset.query);
+});
+
+document.getElementById('authorsList').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-search-term]');
+  if (btn) searchFor(btn.dataset.searchTerm);
+});
+
+document.getElementById('topicsList').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-search-term]');
+  if (btn) searchFor(btn.dataset.searchTerm);
+});
+
+document.getElementById('timelineBars').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-year]');
+  if (btn) toggleYearFilter(parseInt(btn.dataset.year, 10));
+});
+
+document.getElementById('timelineMeta').addEventListener('click', e => {
+  if (e.target.closest('button[data-action="clear-year"]')) clearYearFilter();
+});
+
+document.getElementById('resultsMeta').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-source]');
+  if (btn) toggleSourceFilter(btn.dataset.source);
+});
+
+document.getElementById('resultsList').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-copy-index]');
+  if (btn) copyCitation(parseInt(btn.dataset.copyIndex, 10));
+});
+
 document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
-    searchInput.focus(); searchInput.select();
+    searchInput.focus();
+    searchInput.select();
   }
   if (e.key === 'Escape') {
     if (document.activeElement === searchInput) {
@@ -1029,8 +1453,21 @@ document.addEventListener('keydown', e => {
 // ═══════════════════════════════════════════════════════════
 (function init() {
   try {
+    const params = new URLSearchParams(window.location.search);
+    const qParam = params.get('q');
+    if (qParam && qParam.trim()) {
+      searchInput.value = qParam.trim();
+      updateClearBtn();
+      runSearch();
+      return;
+    }
+  } catch {}
+  try {
     const last = localStorage.getItem('brightscope_last');
-    if (last) { searchInput.value = last; updateClearBtn(); }
+    if (last) {
+      searchInput.value = last;
+      updateClearBtn();
+    }
   } catch {}
 })();
 </script>
